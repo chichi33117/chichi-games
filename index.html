@@ -3,1726 +3,2174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HD 10-Game Multi-Level Arcade & Wallet</title>
+  <title>SkyBlur HD — 10 Multi-Level Neon Games & Wallet Hub</title>
   <style>
     :root {
-      --bg: #070b17;
-      --panel: #111933;
-      --panel-2: #182347;
-      --border: #2c3e75;
-      --text: #f1f5ff;
-      --muted: #98a8d8;
-      --accent: #4f8cff;
-      --accent-2: #22d3ee;
-      --success: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 16px;
+      --sky-deep: #041b33;
+      --sky-mid: #0a3d6b;
+      --sky-bright: #38bdf8;
+      --sky-cyan: #7dd3fc;
+      --sky-glow: #0ea5e9;
+      --glass-bg: rgba(186, 230, 253, 0.12);
+      --glass-border: rgba(186, 230, 253, 0.35);
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 0%, rgba(79, 140, 255, 0.18), transparent 40%),
-        linear-gradient(180deg, #0d142b 0%, var(--bg) 100%);
-      color: var(--text);
       min-height: 100vh;
-      line-height: 1.4;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px;
+    #sky-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
     }
 
-    /* Top Bar */
-    .topbar {
+    .sky-blur-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: #38bdf8; top: -120px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: #0284c7; bottom: -100px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 380px; height: 380px; background: #7dd3fc; top: 40%; left: 55%; opacity: 0.28; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, -45px) scale(1.15); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 40px rgba(2, 18, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      max-width: 1400px;
+      margin: 14px auto 0;
+      padding: 14px 24px;
+      border-radius: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      background: rgba(17, 25, 51, 0.85);
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(12px);
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
     }
 
     .brand h1 {
-      font-size: 1.3rem;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #22d3ee);
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #ffffff, #bae6fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand p { font-size: 0.82rem; color: var(--muted); }
 
-    .stats-bar {
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--sky-cyan);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
+      gap: 12px;
     }
 
-    .pill {
-      background: linear-gradient(180deg, #1d2a54, #141e3d);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .wallet-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: rgba(4, 27, 51, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.45);
     }
-    .pill span.val { color: var(--accent-2); }
+
+    .wallet-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald);
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+
+    .wallet-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 11px;
-      padding: 9px 15px;
-      font-size: 0.9rem;
+      outline: none;
       font-weight: 700;
-      color: #fff;
-      background: linear-gradient(180deg, #5d97ff, #3b76f6);
-      box-shadow: 0 4px 14px rgba(59, 118, 246, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
-    button:active:not(:disabled) { transform: translateY(1px); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
-    .btn-success {
-      background: linear-gradient(180deg, #34d399, #16a34a);
-      color: #032210;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+    button:active { transform: scale(0.96); }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 12px;
+      color: #031528;
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
     }
-    .btn-danger {
-      background: linear-gradient(180deg, #f87171, #dc2626);
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
-    }
-    .btn-ghost {
-      background: linear-gradient(180deg, #212e58, #172142);
-      border: 1px solid var(--border);
-      color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.65);
     }
 
-    /* Hub Grid */
-    .hub-grid {
+    .btn-glass {
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: rgba(56, 189, 248, 0.28); }
+
+    main {
+      max-width: 1400px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+
+    .hero {
+      border-radius: 26px;
+      padding: 32px;
+      margin-bottom: 28px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(4, 27, 51, 0.45);
+      border: 1px solid rgba(186, 230, 253, 0.25);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--sky-cyan);
+      margin-bottom: 4px;
+    }
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .limit-bar-wrap {
+      grid-column: span 2;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(4, 27, 51, 0.5);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+
+    .limit-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      color: #e0f2fe;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.4s ease;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-title h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
     }
 
     .game-card {
-      background: linear-gradient(160deg, rgba(24, 35, 71, 0.95), rgba(13, 19, 40, 0.98));
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.07);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 22px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .game-card:hover {
-      border-color: var(--accent-2);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(34, 211, 238, 0.16);
-    }
-    .game-icon {
-      font-size: 2rem;
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: radial-gradient(circle at top left, #283a75, #141d3b);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-    .game-card h3 { font-size: 1.08rem; margin-top: 6px; }
-    .game-card p { font-size: 0.82rem; color: var(--muted); min-height: 34px; }
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--accent-2);
-      background: rgba(11, 16, 34, 0.75);
-      border: 1px solid rgba(44, 62, 117, 0.6);
-      padding: 6px 10px;
-      border-radius: 9px;
+      transform: translateY(-6px);
+      border-color: rgba(125, 211, 252, 0.8);
+      box-shadow: 0 20px 45px rgba(14, 165, 233, 0.35);
     }
 
-    /* Stage View */
-    .hidden { display: none !important; }
-    .stage-panel {
-      background: linear-gradient(180deg, #131c3a, #0e152c);
-      border: 1px solid var(--border);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .stage-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .level-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .lvl-btn {
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-    .lvl-btn.active {
-      background: linear-gradient(180deg, #38bdf8, #2563eb);
-      border-color: #7dd3fc;
-    }
-
-    .hud-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(10, 15, 32, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .stage-body {
+    .card-preview {
       position: relative;
-      min-height: 410px;
+      height: 155px;
+      background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.35), rgba(3, 21, 40, 0.92));
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #101936 0%, #060a16 100%);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
-      border-radius: 14px;
-      padding: 16px;
-      overflow: hidden;
     }
 
-    canvas {
-      border: 2px solid #2b3f7a;
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.14);
-      border-radius: 12px;
-      max-width: 100%;
-      height: auto;
-      touch-action: none;
-      display: block;
-    }
+    .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    .controls-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .overlay-result {
+    .card-badge-lvl {
       position: absolute;
-      inset: 0;
-      background: rgba(6, 10, 22, 0.92);
-      backdrop-filter: blur(6px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      gap: 12px;
-      z-index: 10;
-    }
-
-    /* HD Mini-Game UI Helpers */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 350px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 390px; }
-
-    .color-orb {
-      height: 82px;
-      border-radius: 18px;
-      border: 2px solid rgba(255,255,255,0.35);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 -6px 12px rgba(0,0,0,0.35), inset 0 4px 8px rgba(255,255,255,0.45);
-      transition: transform 0.1s ease;
-    }
-    .color-orb:active { transform: scale(0.94); }
-
-    .progress-bar-wrap {
-      width: 100%;
-      max-width: 390px;
-      height: 10px;
-      background: #0a1024;
-      border: 1px solid var(--border);
+      top: 12px; left: 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #22d3ee, #4f8cff);
-      transition: width 0.25s linear;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(3, 21, 40, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #7dd3fc;
     }
 
-    /* 3D Memory Cards */
-    .memory-grid {
-      display: grid;
+    .card-badge-earn {
+      position: absolute;
+      top: 12px; right: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(6, 78, 59, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
       gap: 10px;
+    }
+    .card-title-row h4 { font-size: 1.12rem; }
+    .card-genre { font-size: 0.72rem; color: var(--sky-cyan); text-transform: uppercase; letter-spacing: 0.8px; }
+    .card-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
+
+    .play-btn {
       width: 100%;
-      max-width: 430px;
-      perspective: 800px;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #031528;
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
     }
-    .mem-card {
-      aspect-ratio: 1 / 1;
+    .play-btn:hover { background: linear-gradient(135deg, #e0f2fe, #7dd3fc); }
+
+    #game-stage-view { display: none; flex-direction: column; gap: 16px; }
+
+    .stage-topbar {
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-info { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .stage-pill {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(4, 27, 51, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .canvas-shell {
       position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.35, 1.2);
-      cursor: pointer;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #021122;
+      border: 2px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 24px 60px rgba(2, 14, 30, 0.75), 0 0 40px rgba(56, 189, 248, 0.2);
     }
-    .mem-card.flipped, .mem-card.matched { transform: rotateY(180deg); }
-    .mem-face {
+
+    #hd-game-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+    .stage-overlay {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      user-select: none;
-    }
-    .mem-front {
-      background: repeating-linear-gradient(45deg, #1b2852, #1b2852 8px, #162145 8px, #162145 16px);
-      border: 2px solid #354c91;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
-      font-size: 1.35rem;
-      color: #60a5fa;
-    }
-    .mem-back {
-      transform: rotateY(180deg);
-      background: radial-gradient(circle at top, #273b78, #152042);
-      border: 2px solid var(--accent-2);
-      box-shadow: 0 6px 16px rgba(34, 211, 238, 0.25);
-      font-size: 1.75rem;
-    }
-    .mem-card.matched .mem-back {
-      border-color: var(--success);
-      box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
-      background: radial-gradient(circle at top, #174635, #0e2920);
-    }
-
-    /* 3D Whack-a-Mole */
-    .mole-hole {
-      aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at center, #080d1a 45%, #1d2b53 100%);
-      border: 3px solid #334a8a;
-      box-shadow: inset 0 10px 18px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.4);
-      border-radius: 50%;
-      font-size: 2.3rem;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.08s ease;
-    }
-    .mole-hole:active { transform: scale(0.93); }
-    .mole-pop { animation: popIn 0.16s ease-out; }
-    @keyframes popIn {
-      from { transform: scale(0.4); opacity: 0.3; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    /* 3D Scramble Tiles */
-    .tile-row {
-      display: flex;
-      gap: 8px;
+      display: none;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      background: rgba(3, 21, 40, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 10;
+      padding: 20px;
     }
-    .letter-tile {
-      width: 44px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      font-weight: 800;
-      border-radius: 10px;
-      color: #071329;
-      background: linear-gradient(180deg, #67e8f9, #22d3ee);
-      box-shadow: 0 5px 0 #0e7490, 0 8px 16px rgba(0,0,0,0.4);
-    }
+    .stage-overlay.active { display: flex; }
 
-    .input-box {
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b1228;
-      color: var(--text);
-      font-size: 1rem;
+    .overlay-card {
+      max-width: 460px;
       width: 100%;
+      padding: 30px;
+      border-radius: 24px;
+      text-align: center;
+      background: rgba(8, 37, 68, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.28s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+    .overlay-card h3 { font-size: 1.7rem; margin-bottom: 8px; }
+    .reward-chip {
+      display: inline-block;
+      margin: 10px 0 14px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-size: 1.15rem;
+      font-weight: 800;
     }
 
-    /* Modal (Wallet / Withdrawal) */
+    .overlay-actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+    .touch-controls {
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dpad { display: flex; gap: 8px; align-items: center; }
+
+    .ctrl-btn {
+      width: 48px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #fff;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+    .ctrl-btn:active { background: rgba(56, 189, 248, 0.55); }
+    .controls-hint { font-size: 0.85rem; color: var(--text-muted); }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 16, 0.82);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      z-index: 50;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 14, 28, 0.72);
+      backdrop-filter: blur(14px);
+      padding: 18px;
     }
-    .modal {
-      background: linear-gradient(180deg, #162044, #101730);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border-radius: 26px;
+      padding: 28px;
+      background: rgba(7, 36, 66, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .notice-demo {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      font-size: 0.82rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(3, 21, 40, 0.65);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
     }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
-    .tx-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .tx-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+
+    .quick-amounts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .quick-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .history-list {
+      margin-top: 18px;
+      border-top: 1px solid rgba(186, 230, 253, 0.2);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(3, 21, 40, 0.5);
+      font-size: 0.83rem;
     }
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: rgba(6, 78, 59, 0.92);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
       font-weight: 700;
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
+      backdrop-filter: blur(12px);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- TOP BAR -->
-    <header class="topbar">
-      <div class="brand">
-        <h1>HD 10-Game Multi-Level Arcade</h1>
-        <p>Retina HD Graphics • 50 Levels • Simulated Wallet Withdrawal</p>
-      </div>
-      <div class="stats-bar">
-        <div class="pill">⭐ Points: <span class="val" id="uiPoints">0</span></div>
-        <div class="pill">💵 Cash: <span class="val" id="uiCash">Rs. 0</span></div>
-        <div class="pill">🏆 Levels: <span class="val" id="uiLevels">0/50</span></div>
-        <button class="btn-success" id="openWalletBtn">Wallet / Withdraw</button>
-      </div>
-    </header>
 
-    <!-- HUB VIEW -->
-    <main id="hubView">
-      <div class="hub-grid" id="gamesGrid"></div>
-    </main>
-
-    <!-- GAME STAGE VIEW -->
-    <section id="stageView" class="stage-panel hidden">
-      <div class="stage-header">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn-ghost" id="backHubBtn">← All Games</button>
-          <h2 id="stageTitle">Game Title</h2>
-        </div>
-        <div class="level-pills" id="levelPills"></div>
-      </div>
-
-      <div class="hud-strip">
-        <div id="hudGoal">Goal: -</div>
-        <div id="hudScore">Score: 0</div>
-        <div id="hudExtra">Status: Ready</div>
-        <button class="btn-ghost" id="restartGameBtn" style="padding:5px 12px; font-size:0.82rem;">Restart</button>
-      </div>
-
-      <div class="stage-body" id="stageBody"></div>
-    </section>
+  <canvas id="sky-bg-canvas"></canvas>
+  <div class="sky-blur-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
-  <!-- WALLET / WITHDRAWAL MODAL -->
-  <div id="walletModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Wallet & Withdrawal (Demo)</h3>
-        <button class="btn-ghost" id="closeWalletBtn">✕</button>
+  <header class="glass">
+    <div class="brand" onclick="exitToHub()">
+      <div class="brand-logo">⚡</div>
+      <div>
+        <h1>SkyBlur HD Arcade</h1>
+        <span>10 Multi-Level Full HD Games</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="wallet-pill">
+        <div>
+          <span class="wallet-label">EARNED BALANCE ($0.08 / LVL)</span>
+          <span class="wallet-amount" id="ui-balance">$0.00</span>
+        </div>
+        <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
+      </div>
+      <button class="btn-glass" id="sound-toggle-btn" onclick="toggleSound()">🔊 SFX: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hub-view">
+      <div class="hero glass">
+        <div>
+          <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • SKY BLUR GLASS UI</div>
+          <h2>Play 10 Dynamic Games. Clear Levels. Earn $0.08 Per Level!</h2>
+          <p>
+            Every game features escalating multi-level gameplay with 60FPS neon sky-blue graphics and synthesized audio.
+            Clear any level across all 10 games to earn <strong>+$0.08</strong>, with up to a <strong>$10.00 max withdrawal limit</strong> per request.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong id="ui-total-levels">0</strong>
+            <span>Total Levels Cleared</span>
+          </div>
+          <div class="stat-box">
+            <strong>$0.08</strong>
+            <span>Reward Per Level Clear</span>
+          </div>
+          <div class="limit-bar-wrap">
+            <div class="limit-bar-top">
+              <span>Max Withdrawal Limit Cap ($10.00)</span>
+              <span id="ui-limit-text">$0.00 / $10.00</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="ui-limit-bar"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="notice-demo">
-        ⚠️ <strong>Simulation Mode:</strong> Points & withdrawals are saved locally in your browser.
-        100 Points = Rs. 10 (Demo). Real-money payouts require a backend server and payment gateway API.
+      <div class="section-title">
+        <h3>🎮 All 10 Full HD Multi-Level Games</h3>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">Click any game to launch in Full HD 16:9 Stage</span>
       </div>
 
-      <div class="stats-bar" style="margin-bottom:14px;">
-        <div class="pill">Available Points: <span class="val" id="wPoints">0</span></div>
-        <div class="pill">Est. Balance: <span class="val" id="wCash">Rs. 0</span></div>
+      <div class="games-grid" id="games-grid"></div>
+    </section>
+
+    <section id="game-stage-view">
+      <div class="stage-topbar glass">
+        <div class="stage-info">
+          <button class="btn-glass" onclick="exitToHub()">← Back to 10 Games</button>
+          <h3 id="stage-game-title" style="font-size: 1.2rem;">Game Title</h3>
+          <span class="stage-pill" id="stage-level-pill">Level 1</span>
+          <span class="stage-pill" id="stage-objective-pill" style="color: #7dd3fc;">Objective: 0 / 10</span>
+        </div>
+        <div class="stage-info">
+          <span class="stage-pill" style="color: #6ee7b7;">Clear = +$0.08</span>
+          <button class="btn-glass" onclick="restartCurrentLevel()">↻ Restart</button>
+          <button class="btn-primary" onclick="toggleFullscreen()">⛶ Full HD</button>
+        </div>
       </div>
 
-      <form id="withdrawForm">
+      <div class="canvas-shell" id="canvas-shell">
+        <canvas id="hd-game-canvas" width="1920" height="1080"></canvas>
+
+        <div class="stage-overlay" id="stage-overlay">
+          <div class="overlay-card">
+            <h3 id="ov-title">Level 1 Complete!</h3>
+            <p id="ov-desc" style="color: var(--text-muted); line-height: 1.5;"></p>
+            <div class="reward-chip" id="ov-reward">+$0.08 Credited!</div>
+            <div class="overlay-actions">
+              <button class="btn-primary" id="ov-primary-btn">Next Level →</button>
+              <button class="btn-glass" onclick="exitToHub()">All Games</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls glass">
+        <div class="dpad">
+          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowLeft', true)" onpointerup="virtualKey('ArrowLeft', false)" onpointerleave="virtualKey('ArrowLeft', false)">◀</button>
+          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowUp', true)" onpointerup="virtualKey('ArrowUp', false)" onpointerleave="virtualKey('ArrowUp', false)">▲</button>
+          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowDown', true)" onpointerup="virtualKey('ArrowDown', false)" onpointerleave="virtualKey('ArrowDown', false)">▼</button>
+          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowRight', true)" onpointerup="virtualKey('ArrowRight', false)" onpointerleave="virtualKey('ArrowRight', false)">▶</button>
+          <button class="ctrl-btn" style="width: 90px; font-size: 0.85rem; font-weight: 800;" onpointerdown="virtualKey('Space', true)" onpointerup="virtualKey('Space', false)" onpointerleave="virtualKey('Space', false)">ACTION</button>
+        </div>
+        <div class="controls-hint" id="stage-controls-hint">
+          Use Arrow Keys / WASD / Mouse or Touch controls above.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="withdraw-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.35rem;">💳 Wallet & Withdrawal</h3>
+          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Max Withdrawal Limit: $10.00 per request</span>
+        </div>
+        <button class="btn-glass" onclick="closeWithdrawModal()">✕</button>
+      </div>
+
+      <div class="stat-box" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <span>Available Balance</span>
+          <strong id="modal-balance" style="color: var(--emerald); font-size: 1.6rem;">$0.00</strong>
+        </div>
+        <div style="text-align: right;">
+          <span>Max Limit</span>
+          <strong style="color: var(--sky-cyan);">$10.00</strong>
+        </div>
+      </div>
+
+      <form onsubmit="handleWithdraw(event)">
         <div class="form-group">
-          <label>Withdrawal Method</label>
-          <select id="wMethod" class="input-box">
-            <option value="JazzCash (Demo)">JazzCash (Demo)</option>
-            <option value="Easypaisa (Demo)">Easypaisa (Demo)</option>
-            <option value="Bank Transfer (Demo)">Bank Transfer (Demo)</option>
-            <option value="PayPal (Demo)">PayPal (Demo)</option>
+          <label>Withdrawal Amount (Min $0.08 — Max $10.00)</label>
+          <input type="number" id="wd-amount" step="0.01" min="0.08" max="10.00" placeholder="0.08" required />
+          <div class="quick-amounts">
+            <button type="button" class="quick-btn" onclick="setWdAmount(0.08)">$0.08</button>
+            <button type="button" class="quick-btn" onclick="setWdAmount(0.50)">$0.50</button>
+            <button type="button" class="quick-btn" onclick="setWdAmount(1.00)">$1.00</button>
+            <button type="button" class="quick-btn" onclick="setWdAmount(5.00)">$5.00</button>
+            <button type="button" class="quick-btn" onclick="setWdAmount('MAX')">Max (Up to $10)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Payout Method</label>
+          <select id="wd-method">
+            <option value="JazzCash">JazzCash Mobile Wallet</option>
+            <option value="EasyPaisa">EasyPaisa Wallet</option>
+            <option value="PayPal">PayPal</option>
+            <option value="USDT (TRC20)">Crypto (USDT TRC20)</option>
+            <option value="Bank Transfer">Bank Account Transfer</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label>Account Name / Title</label>
-          <input id="wName" class="input-box" type="text" placeholder="e.g. Ali Khan" required />
+          <label>Account Number / Email / Wallet Address</label>
+          <input type="text" id="wd-account" placeholder="e.g. 0300-1234567 or email@domain.com" required />
         </div>
-        <div class="form-group">
-          <label>Account Number / Email</label>
-          <input id="wAccount" class="input-box" type="text" placeholder="e.g. 0300-1234567" required />
-        </div>
-        <div class="form-group">
-          <label>Points to Withdraw (Min: 500 pts = Rs. 50)</label>
-          <input id="wAmountPts" class="input-box" type="number" min="500" step="100" value="500" required />
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="submit" class="btn-success" style="flex:1;">Submit Withdrawal (Demo)</button>
-          <button type="button" id="resetDemoBtn" class="btn-danger">Reset Save</button>
-        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 13px; font-size: 1rem;">
+          Confirm Withdrawal Request
+        </button>
       </form>
 
-      <div id="wMsg" style="margin-top:10px; font-size:0.86rem;"></div>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; opacity: 0.8;">
+        * Demo Wallet Notice: Balances and transactions are stored locally in your browser. Real money payout requires server-side payment gateway integration.
+      </p>
 
-      <h4 style="margin-top:18px; font-size:0.95rem;">Withdrawal History</h4>
-      <div class="tx-list" id="txList"></div>
+      <div class="history-list" id="wd-history"></div>
     </div>
   </div>
 
+  <div class="toast" id="toast">+$0.08 Added to Wallet!</div>
+
   <script>
-    /*****************************************************************
-     * HD GRAPHICS & PARTICLE HELPERS
-     *****************************************************************/
-    function createHDCanvas(logicalW, logicalH) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(logicalW * dpr);
-      canvas.height = Math.round(logicalH * dpr);
-      canvas.style.width = logicalW + 'px';
-      const ctx = canvas.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { canvas, ctx, w: logicalW, h: logicalH };
-    }
+    /* ============================================================
+       1. STATE, STORAGE & AUDIO ENGINE
+    ============================================================ */
+    const STORAGE_KEY = 'skyblur_hd_arcade_v1';
+    const REWARD_PER_LEVEL = 0.08;
+    const MAX_WITHDRAW_LIMIT = 10.00;
 
-    function createParticles() {
-      const list = [];
-      return {
-        spawn(x, y, color, count = 14, speed = 3.2) {
-          for (let i = 0; i < count; i++) {
-            const ang = Math.random() * Math.PI * 2;
-            const spd = (0.4 + Math.random() * 0.9) * speed;
-            list.push({
-              x, y,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd,
-              life: 1,
-              decay: 0.025 + Math.random() * 0.025,
-              size: 2 + Math.random() * 3.5,
-              color
-            });
-          }
-        },
-        updateAndDraw(ctx) {
-          for (let i = list.length - 1; i >= 0; i--) {
-            const p = list[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.96;
-            p.vy *= 0.96;
-            p.life -= p.decay;
-            if (p.life <= 0) {
-              list.splice(i, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.globalAlpha = p.life;
-            ctx.fillStyle = p.color;
-            ctx.shadowColor = p.color;
-            ctx.shadowBlur = 8;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-      };
-    }
-
-    /*****************************************************************
-     * STATE & PERSISTENCE
-     *****************************************************************/
-    const STORAGE_KEY = 'tenGameArcade_v1';
-    const POINTS_TO_PKR = 0.1; // 100 pts = Rs. 10
-
-    const GAMES = [
-      { id: 'colorTap',     icon: '🎨', name: 'Color Tap Rush',    desc: 'Glossy 3D neon orbs! Tap the target color fast.' },
-      { id: 'mathBlitz',    icon: '🧮', name: 'Math Blitz',        desc: 'Solve equations fast across 5 arcade speed tiers.' },
-      { id: 'memoryFlip',   icon: '🃏', name: 'Memory Flip 3D',    desc: '3D card flips! Match all pairs in limited moves.' },
-      { id: 'snake',        icon: '🐍', name: 'Snake Arena HD',    desc: 'HD glowing snake, shiny apples & 3D hazard blocks.' },
-      { id: 'brickBreaker', icon: '🧱', name: 'Brick Breaker HD',  desc: '3D beveled bricks, glowing ball trails & power hits.' },
-      { id: 'numberGuess',  icon: '🔢', name: 'Number Vault',      desc: 'Crack the secret code with a live range scanner.' },
-      { id: 'spaceShooter', icon: '✈️', name: 'Sky Fighter HD',    desc: 'HD jet airplane with afterburners & enemy squadrons.' },
-      { id: 'whackMole',    icon: '🐹', name: 'Whack-a-Mole 3D',   desc: '3D burrows! Whack moles fast & dodge lit bombs.' },
-      { id: 'wordScramble', icon: '🔤', name: 'Word Scramble',     desc: '3D letter tiles! Unscramble words before time runs out.' },
-      { id: 'flappy',       icon: '🛸', name: 'Flappy Cyber Jet',  desc: 'Fly a neon jet past skyline laser gates.' }
-    ];
-
-    function defaultState() {
-      const unlocked = {}, cleared = {}, best = {};
-      GAMES.forEach(g => { unlocked[g.id] = 1; cleared[g.id] = 0; best[g.id] = 0; });
-      return { points: 150, unlocked, cleared, best, withdrawals: [] };
-    }
+    let appState = loadState();
+    let soundEnabled = true;
+    let audioCtx = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        const def = defaultState();
-        return {
-          points: Number(parsed.points) || 0,
-          unlocked: { ...def.unlocked, ...(parsed.unlocked || {}) },
-          cleared: { ...def.cleared, ...(parsed.cleared || {}) },
-          best: { ...def.best, ...(parsed.best || {}) },
-          withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : []
-        };
-      } catch { return defaultState(); }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.levels) && parsed.levels.length === 10) return parsed;
+        }
+      } catch (e) {}
+      return {
+        balance: 0,
+        totalCleared: 0,
+        levels: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        withdrawals: []
+      };
     }
 
-    let state = loadState();
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderTopStats();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      updateWalletUI();
     }
 
-    /*****************************************************************
-     * NAVIGATION & HUD
-     *****************************************************************/
-    const hubView = document.getElementById('hubView');
-    const stageView = document.getElementById('stageView');
-    const gamesGrid = document.getElementById('gamesGrid');
-    const stageBody = document.getElementById('stageBody');
-    const stageTitle = document.getElementById('stageTitle');
-    const levelPills = document.getElementById('levelPills');
-    const hudGoal = document.getElementById('hudGoal');
-    const hudScore = document.getElementById('hudScore');
-    const hudExtra = document.getElementById('hudExtra');
-
-    let activeGameId = null;
-    let activeLevel = 1;
-    let cleanupHooks = [];
-
-    function registerCleanup(fn) { cleanupHooks.push(fn); }
-    function stopActiveGame() {
-      cleanupHooks.forEach(fn => { try { fn(); } catch {} });
-      cleanupHooks = [];
+    function roundMoney(num) {
+      return Math.round(num * 100) / 100;
     }
 
-    function renderTopStats() {
-      document.getElementById('uiPoints').textContent = state.points;
-      document.getElementById('uiCash').textContent = 'Rs. ' + Math.floor(state.points * POINTS_TO_PKR);
-      const totalCleared = Object.values(state.cleared).reduce((a, b) => a + b, 0);
-      document.getElementById('uiLevels').textContent = `${totalCleared}/50`;
+    function playTone(freq = 520, duration = 0.09, type = 'sine', vol = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
     }
 
-    function renderHub() {
-      gamesGrid.innerHTML = '';
-      GAMES.forEach(g => {
+    function playWinFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.18, 'triangle', 0.16), idx * 90);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ============================================================
+       2. DYNAMIC SKY BLUR BACKGROUND PARTICLES
+    ============================================================ */
+    (function initSkyBackground() {
+      const canvas = document.getElementById('sky-bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = Array.from({ length: 65 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 2.5 + 0.8,
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: -Math.random() * 0.0004 - 0.0001,
+        alpha: Math.random() * 0.6 + 0.2
+      }));
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < 0) p.y = 1;
+          if (p.x < 0) p.x = 1;
+          if (p.x > 1) p.x = 0;
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    /* ============================================================
+       3. GAME METADATA (10 GAMES)
+    ============================================================ */
+    const GAMES = [
+      { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing sky-blue crystal walls with plasma energy balls across multi-pattern levels.', hint: 'Move Mouse or Left/Right Arrow keys to bounce the plasma ball.' },
+      { id: 1, title: 'Aero Strike X', genre: 'Sky Shooter', icon: '✈️', desc: 'Pilot a supersonic sky fighter jet and blast escalating drone waves out of the stratosphere.', hint: 'Move with Mouse / Arrow Keys / WASD. Auto-fire engaged (Space for rapid boost).' },
+      { id: 2, title: 'Cyber Snake HD', genre: 'Neon Reflex', icon: '🐍', desc: 'Guide a glowing cyber serpent through energy cores while avoiding walls & level hazards.', hint: 'Arrow Keys / WASD or D-Pad to steer the glowing snake.' },
+      { id: 3, title: 'Sky Flappy Jet', genre: 'Flight Action', icon: '🚀', desc: 'Thread your thruster jet through narrow sky-tower gates. Beat the gate target every level.', hint: 'Click, Tap, or press Space / Up Arrow to thrust upward.' },
+      { id: 4, title: 'Orbit Dodge', genre: 'Arena Survival', icon: '🌀', desc: 'Collect golden star shards inside a high-speed neon arena while dodging laser orbs.', hint: 'Move with Mouse Cursor or Arrow Keys / WASD.' },
+      { id: 5, title: 'Crystal Catcher', genre: 'Sky Reflex', icon: '💎', desc: 'Catch falling sky diamonds and golden stars while dodging red shock mines.', hint: 'Move Mouse or Left/Right Arrow keys to steer the collector.' },
+      { id: 6, title: 'Pulse Memory Matrix', genre: 'Brain Synth', icon: '🟦', desc: 'Watch and repeat holographic sky-blue light sequences with musical synth tones.', hint: 'Click or tap the glowing holographic pads in exact sequence.' },
+      { id: 7, title: 'Sky Runner Dash', genre: 'Cyber Runner', icon: '⚡', desc: 'Sprint & double-jump across illuminated skyline obstacles to reach each level portal.', hint: 'Space, Up Arrow, Click, or Tap to Jump & Double-Jump.' },
+      { id: 8, title: 'Astro Asteroid Blast', genre: 'Space Turret', icon: '☄️', desc: 'Aim 360° plasma cannons and shatter incoming sky-meteors before shields deplete.', hint: 'Aim with Mouse & Click/Hold (or Space) to shoot. WASD/Arrows move turret.' },
+      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic neon sky bubbles for target points before time hits zero. Avoid red mines!', hint: 'Click or Tap floating blue/gold bubbles quickly!' }
+    ];
+
+    function renderGamesGrid() {
+      const grid = document.getElementById('games-grid');
+      grid.innerHTML = '';
+      GAMES.forEach((g, idx) => {
+        const lvl = appState.levels[idx] || 1;
         const card = document.createElement('div');
-        card.className = 'game-card';
+        card.className = 'game-card glass';
         card.innerHTML = `
-          <div>
-            <div class="game-icon">${g.icon}</div>
-            <h3>${g.name}</h3>
-            <p>${g.desc}</p>
+          <div class="card-preview">
+            <canvas class="preview-canvas" data-preview="${idx}" width="320" height="170"></canvas>
+            <div style="font-size: 3.1rem; z-index: 2; filter: drop-shadow(0 0 18px rgba(56,189,248,0.85));">${g.icon}</div>
+            <span class="card-badge-lvl">LVL ${lvl}</span>
+            <span class="card-badge-earn">+$0.08 / Lvl</span>
           </div>
-          <div>
-            <div class="card-meta">
-              <span>Cleared: ${state.cleared[g.id]}/5</span>
-              <span>Best: ${state.best[g.id]} pts</span>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h4>${g.title}</h4>
             </div>
-            <button style="width:100%; margin-top:10px;">Play (Lvl ${state.unlocked[g.id]})</button>
+            <span class="card-genre">${g.genre} • Multi-Level</span>
+            <p class="card-desc">${g.desc}</p>
+            <button class="play-btn" onclick="launchGame(${idx})">▶ Play Level ${lvl}</button>
           </div>
         `;
-        card.querySelector('button').addEventListener('click', () => openGame(g.id, state.unlocked[g.id]));
-        gamesGrid.appendChild(card);
+        grid.appendChild(card);
       });
+      animateCardPreviews();
     }
 
-    function renderLevelPills() {
-      levelPills.innerHTML = '';
-      const maxUnlocked = state.unlocked[activeGameId];
-      for (let lvl = 1; lvl <= 5; lvl++) {
-        const btn = document.createElement('button');
-        btn.className = 'lvl-btn' + (lvl === activeLevel ? ' active' : '');
-        btn.disabled = lvl > maxUnlocked;
-        btn.textContent = lvl > maxUnlocked ? `🔒 L${lvl}` : `L${lvl}`;
-        btn.addEventListener('click', () => openGame(activeGameId, lvl));
-        levelPills.appendChild(btn);
-      }
-    }
-
-    function openGame(gameId, level) {
-      stopActiveGame();
-      activeGameId = gameId;
-      activeLevel = level;
-      const meta = GAMES.find(g => g.id === gameId);
-      stageTitle.textContent = `${meta.icon} ${meta.name} — Level ${level}`;
-      hubView.classList.add('hidden');
-      stageView.classList.remove('hidden');
-      renderLevelPills();
-      stageBody.innerHTML = '';
-      GAME_RUNNERS[gameId](level);
-    }
-
-    document.getElementById('backHubBtn').addEventListener('click', () => {
-      stopActiveGame();
-      stageView.classList.add('hidden');
-      hubView.classList.remove('hidden');
-      renderHub();
-    });
-
-    document.getElementById('restartGameBtn').addEventListener('click', () => {
-      if (activeGameId) openGame(activeGameId, activeLevel);
-    });
-
-    function showResult(won, scoreEarned, message) {
-      stopActiveGame();
-      if (won) {
-        const bonus = activeLevel * 40;
-        const totalAward = scoreEarned + bonus;
-        state.points += totalAward;
-        if (scoreEarned > state.best[activeGameId]) state.best[activeGameId] = scoreEarned;
-        if (activeLevel > state.cleared[activeGameId]) state.cleared[activeGameId] = activeLevel;
-        if (activeLevel < 5 && state.unlocked[activeGameId] <= activeLevel) state.unlocked[activeGameId] = activeLevel + 1;
-        saveState();
-        renderLevelPills();
-
-        const overlay = document.createElement('div');
-        overlay.className = 'overlay-result';
-        overlay.innerHTML = `
-          <h2 style="color:var(--success); font-size:1.65rem;">🎉 Level ${activeLevel} Cleared!</h2>
-          <p>${message}</p>
-          <p style="color:var(--accent-2); font-weight:700;">+${scoreEarned} Game Pts + ${bonus} Level Bonus = +${totalAward} Points!</p>
-          <div class="controls-row">
-            ${activeLevel < 5 ? `<button class="btn-success" id="nextLvlBtn">Next Level (L${activeLevel + 1}) →</button>` : ''}
-            <button class="btn-ghost" id="replayBtn">Play Again</button>
-            <button class="btn-ghost" id="hubBtnOverlay">All Games</button>
-          </div>
-        `;
-        stageBody.appendChild(overlay);
-        if (activeLevel < 5) overlay.querySelector('#nextLvlBtn').onclick = () => openGame(activeGameId, activeLevel + 1);
-        overlay.querySelector('#replayBtn').onclick = () => openGame(activeGameId, activeLevel);
-        overlay.querySelector('#hubBtnOverlay').onclick = () => document.getElementById('backHubBtn').click();
-      } else {
-        const consolation = Math.max(0, Math.floor(scoreEarned * 0.25));
-        if (consolation > 0) { state.points += consolation; saveState(); }
-        const overlay = document.createElement('div');
-        overlay.className = 'overlay-result';
-        overlay.innerHTML = `
-          <h2 style="color:var(--danger); font-size:1.55rem;">💥 Level ${activeLevel} Failed</h2>
-          <p>${message}</p>
-          <p style="color:var(--muted);">Consolation earned: +${consolation} Points</p>
-          <div class="controls-row">
-            <button id="retryBtn">Try Again</button>
-            <button class="btn-ghost" id="hubBtnOverlay">All Games</button>
-          </div>
-        `;
-        stageBody.appendChild(overlay);
-        overlay.querySelector('#retryBtn').onclick = () => openGame(activeGameId, activeLevel);
-        overlay.querySelector('#hubBtnOverlay').onclick = () => document.getElementById('backHubBtn').click();
-      }
-    }
-
-    /*****************************************************************
-     * WALLET / WITHDRAWAL MODAL
-     *****************************************************************/
-    const walletModal = document.getElementById('walletModal');
-    function refreshWalletModal() {
-      document.getElementById('wPoints').textContent = state.points;
-      document.getElementById('wCash').textContent = 'Rs. ' + Math.floor(state.points * POINTS_TO_PKR);
-      const txList = document.getElementById('txList');
-      txList.innerHTML = '';
-      if (state.withdrawals.length === 0) {
-        txList.innerHTML = '<p style="color:var(--muted); font-size:0.84rem;">No demo withdrawals yet.</p>';
-        return;
-      }
-      state.withdrawals.slice().reverse().forEach(tx => {
-        const div = document.createElement('div');
-        div.className = 'tx-item';
-        div.innerHTML = `
-          <div>
-            <strong>${tx.method}</strong> • ${tx.account}<br>
-            <span style="color:var(--muted); font-size:0.78rem;">${tx.date} • ${tx.points} pts</span>
-          </div>
-          <div style="text-align:right;">
-            <div><strong>Rs. ${tx.cash}</strong></div>
-            <span class="badge">${tx.status}</span>
-          </div>
-        `;
-        txList.appendChild(div);
-      });
-    }
-
-    document.getElementById('openWalletBtn').onclick = () => {
-      document.getElementById('wMsg').textContent = '';
-      refreshWalletModal();
-      walletModal.classList.remove('hidden');
-    };
-    document.getElementById('closeWalletBtn').onclick = () => walletModal.classList.add('hidden');
-    walletModal.addEventListener('click', (e) => { if (e.target === walletModal) walletModal.classList.add('hidden'); });
-
-    document.getElementById('withdrawForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const method = document.getElementById('wMethod').value;
-      const name = document.getElementById('wName').value.trim();
-      const account = document.getElementById('wAccount').value.trim();
-      const pts = Number(document.getElementById('wAmountPts').value);
-      const msg = document.getElementById('wMsg');
-
-      if (pts < 500 || isNaN(pts)) {
-        msg.style.color = 'var(--danger)';
-        msg.textContent = 'Minimum withdrawal is 500 points (Rs. 50).';
-        return;
-      }
-      if (pts > state.points) {
-        msg.style.color = 'var(--danger)';
-        msg.textContent = 'Insufficient points balance!';
-        return;
-      }
-
-      state.points -= pts;
-      const cash = Math.floor(pts * POINTS_TO_PKR);
-      state.withdrawals.push({
-        method, name, account, points: pts, cash,
-        date: new Date().toLocaleString(),
-        status: 'Simulated ✓'
-      });
-      saveState();
-      refreshWalletModal();
-      msg.style.color = 'var(--success)';
-      msg.textContent = `Demo withdrawal of Rs. ${cash} (${pts} pts) recorded!`;
-      e.target.reset();
-      document.getElementById('wAmountPts').value = 500;
-    });
-
-    document.getElementById('resetDemoBtn').onclick = () => {
-      if (confirm('Reset all points, unlocked levels, and demo history?')) {
-        state = defaultState();
-        saveState();
-        refreshWalletModal();
-        renderHub();
-      }
-    };
-
-    /*****************************************************************
-     * ALL 10 HD GAMES
-     *****************************************************************/
-    const GAME_RUNNERS = {
-      /* 1. COLOR TAP RUSH (HD Glossy Orbs) */
-      colorTap(level) {
-        const palette = [
-          { name: 'CRIMSON', c1: '#fb7185', c2: '#e11d48' },
-          { name: 'COBALT',  c1: '#60a5fa', c2: '#2563eb' },
-          { name: 'EMERALD', c1: '#4ade80', c2: '#16a34a' },
-          { name: 'GOLD',    c1: '#fde047', c2: '#ca8a04' },
-          { name: 'VIOLET',  c1: '#c084fc', c2: '#7e22ce' },
-          { name: 'CYAN',    c1: '#67e8f9', c2: '#0891b2' },
-          { name: 'AMBER',   c1: '#fb923c', c2: '#ea580c' },
-          { name: 'MAGENTA', c1: '#f472b6', c2: '#db2777' },
-          { name: 'LIME',    c1: '#bef264', c2: '#65a30d' }
-        ];
-        const targetHits = 6 + level * 2;
-        const gridCount = level <= 2 ? 4 : level <= 4 ? 6 : 9;
-        const totalTime = 20;
-        let timeLeft = totalTime, hits = 0, score = 0, currentTarget = null;
-
-        hudGoal.textContent = `Goal: ${targetHits} hits`;
-        hudScore.textContent = `Hits: 0/${targetHits}`;
-        hudExtra.textContent = `Time: ${timeLeft}s`;
-
-        const barWrap = document.createElement('div');
-        barWrap.className = 'progress-bar-wrap';
-        const barFill = document.createElement('div');
-        barFill.className = 'progress-bar-fill';
-        barFill.style.width = '100%';
-        barWrap.appendChild(barFill);
-
-        const promptEl = document.createElement('div');
-        promptEl.style.fontSize = '1.35rem';
-        promptEl.style.fontWeight = '800';
-        promptEl.style.marginBottom = '14px';
-
-        const grid = document.createElement('div');
-        grid.className = gridCount === 4 ? 'grid-2' : 'grid-3';
-
-        stageBody.appendChild(barWrap);
-        stageBody.appendChild(promptEl);
-        stageBody.appendChild(grid);
-
-        function nextRound() {
-          const slice = [...palette].sort(() => Math.random() - 0.5).slice(0, gridCount);
-          currentTarget = slice[Math.floor(Math.random() * slice.length)];
-          promptEl.innerHTML = `TAP: <span style="color:${currentTarget.c1}; text-shadow:0 0 12px ${currentTarget.c2};">${currentTarget.name}</span>`;
-          grid.innerHTML = '';
-          slice.forEach(c => {
-            const btn = document.createElement('button');
-            btn.className = 'color-orb';
-            btn.style.background = `radial-gradient(circle at 30% 25%, ${c.c1}, ${c.c2})`;
-            btn.onclick = () => {
-              if (c.name === currentTarget.name) {
-                hits++; score += 15;
-                hudScore.textContent = `Hits: ${hits}/${targetHits}`;
-                if (hits >= targetHits) return showResult(true, score, `Matched ${hits} neon orbs with ${timeLeft}s left!`);
-                nextRound();
-              } else {
-                score = Math.max(0, score - 5);
-                timeLeft = Math.max(1, timeLeft - 1);
-                hudExtra.textContent = `Time: ${timeLeft}s (-1s)`;
-              }
-            };
-            grid.appendChild(btn);
-          });
-        }
-        nextRound();
-        const timer = setInterval(() => {
-          timeLeft--;
-          hudExtra.textContent = `Time: ${timeLeft}s`;
-          barFill.style.width = `${Math.max(0, (timeLeft / totalTime) * 100)}%`;
-          if (timeLeft <= 0) showResult(false, score, `Time up! Got ${hits}/${targetHits} hits.`);
-        }, 1000);
-        registerCleanup(() => clearInterval(timer));
-      },
-
-      /* 2. MATH BLITZ */
-      mathBlitz(level) {
-        const target = 5 + level * 2;
-        const totalTime = 24 + level * 2;
-        let timeLeft = totalTime, correct = 0, score = 0;
-
-        hudGoal.textContent = `Goal: ${target} correct`;
-        hudScore.textContent = `Solved: 0/${target}`;
-        hudExtra.textContent = `Time: ${timeLeft}s`;
-
-        const barWrap = document.createElement('div');
-        barWrap.className = 'progress-bar-wrap';
-        const barFill = document.createElement('div');
-        barFill.className = 'progress-bar-fill';
-        barWrap.appendChild(barFill);
-
-        const qBox = document.createElement('div');
-        qBox.style.cssText = 'font-size:2.1rem; font-weight:800; padding:16px 28px; border-radius:16px; background:rgba(24,35,71,0.8); border:1px solid var(--border); box-shadow:0 0 24px rgba(34,211,238,0.15); margin-bottom:18px;';
-
-        const ansGrid = document.createElement('div');
-        ansGrid.className = 'grid-2';
-
-        stageBody.appendChild(barWrap);
-        stageBody.appendChild(qBox);
-        stageBody.appendChild(ansGrid);
-
-        function genQuestion() {
-          const ops = level === 1 ? ['+'] : level === 2 ? ['+', '-'] : level === 3 ? ['+', '-', '×'] : ['+', '-', '×', '÷'];
-          const op = ops[Math.floor(Math.random() * ops.length)];
-          let a, b, ans;
-          const maxNum = 10 + level * 8;
-          if (op === '+') { a = Math.floor(Math.random() * maxNum) + 2; b = Math.floor(Math.random() * maxNum) + 2; ans = a + b; }
-          else if (op === '-') { a = Math.floor(Math.random() * maxNum) + 10; b = Math.floor(Math.random() * a) + 1; ans = a - b; }
-          else if (op === '×') { a = Math.floor(Math.random() * (6 + level * 2)) + 2; b = Math.floor(Math.random() * 10) + 2; ans = a * b; }
-          else { b = Math.floor(Math.random() * 9) + 2; ans = Math.floor(Math.random() * 11) + 2; a = b * ans; }
-          qBox.textContent = `${a} ${op} ${b} = ?`;
-
-          const opts = new Set([ans]);
-          while (opts.size < 4) {
-            const delta = Math.floor(Math.random() * 11) - 5;
-            if (delta !== 0 && ans + delta >= 0) opts.add(ans + delta);
+    let previewAnimId = null;
+    function animateCardPreviews() {
+      if (previewAnimId) cancelAnimationFrame(previewAnimId);
+      const canvases = document.querySelectorAll('.preview-canvas');
+      let t = 0;
+      function loop() {
+        t += 0.03;
+        canvases.forEach((c, idx) => {
+          const ctx = c.getContext('2d');
+          const w = c.width, h = c.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+          ctx.lineWidth = 1.5;
+          for (let i = 0; i < 4; i++) {
+            const x = ((t * 25 + i * 85 + idx * 30) % (w + 60)) - 30;
+            const y = h / 2 + Math.sin(t + i + idx) * 35;
+            ctx.beginPath();
+            ctx.arc(x, y, 14 + (i % 2) * 8, 0, Math.PI * 2);
+            ctx.stroke();
           }
-
-          ansGrid.innerHTML = '';
-          [...opts].sort(() => Math.random() - 0.5).forEach(val => {
-            const btn = document.createElement('button');
-            btn.style.cssText = 'padding:16px; font-size:1.3rem;';
-            btn.textContent = val;
-            btn.onclick = () => {
-              if (val === ans) {
-                correct++; score += 18;
-                hudScore.textContent = `Solved: ${correct}/${target}`;
-                if (correct >= target) return showResult(true, score, `Math genius! Solved all ${target} equations.`);
-                genQuestion();
-              } else {
-                timeLeft = Math.max(1, timeLeft - 2);
-                btn.className = 'btn-danger';
-                hudExtra.textContent = `Time: ${timeLeft}s (-2s)`;
-              }
-            };
-            ansGrid.appendChild(btn);
-          });
-        }
-        genQuestion();
-        const timer = setInterval(() => {
-          timeLeft--;
-          hudExtra.textContent = `Time: ${timeLeft}s`;
-          barFill.style.width = `${Math.max(0, (timeLeft / totalTime) * 100)}%`;
-          if (timeLeft <= 0) showResult(false, score, `Time up! Solved ${correct}/${target} equations.`);
-        }, 1000);
-        registerCleanup(() => clearInterval(timer));
-      },
-
-      /* 3. MEMORY FLIP 3D */
-      memoryFlip(level) {
-        const emojis = ['💎','🚀','🐉','⚡','👑','🔥','🛸','🎯','🦊','🌟'];
-        const pairsCount = [3, 4, 6, 8, 10][level - 1];
-        const maxMoves = [9, 12, 18, 24, 30][level - 1];
-        const deck = [...emojis.slice(0, pairsCount), ...emojis.slice(0, pairsCount)].sort(() => Math.random() - 0.5);
-
-        let moves = 0, matched = 0, flipped = [], locked = false;
-        hudGoal.textContent = `Goal: Match ${pairsCount} pairs`;
-        hudScore.textContent = `Pairs: 0/${pairsCount}`;
-        hudExtra.textContent = `Moves left: ${maxMoves}`;
-
-        const grid = document.createElement('div');
-        grid.className = 'memory-grid';
-        const cols = pairsCount <= 4 ? 4 : pairsCount <= 6 ? 4 : 5;
-        grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-        stageBody.appendChild(grid);
-
-        deck.forEach((sym) => {
-          const card = document.createElement('div');
-          card.className = 'mem-card';
-          card.innerHTML = `<div class="mem-face mem-front">✦</div><div class="mem-face mem-back">${sym}</div>`;
-          card.onclick = () => {
-            if (locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
-            card.classList.add('flipped');
-            flipped.push({ card, sym });
-
-            if (flipped.length === 2) {
-              moves++;
-              hudExtra.textContent = `Moves left: ${maxMoves - moves}`;
-              const [a, b] = flipped;
-              if (a.sym === b.sym) {
-                a.card.classList.add('matched');
-                b.card.classList.add('matched');
-                matched++;
-                flipped = [];
-                hudScore.textContent = `Pairs: ${matched}/${pairsCount}`;
-                if (matched === pairsCount) {
-                  return showResult(true, pairsCount * 20 + (maxMoves - moves) * 5, `Matched all ${pairsCount} 3D pairs in ${moves} moves!`);
-                }
-              } else {
-                locked = true;
-                const t = setTimeout(() => {
-                  a.card.classList.remove('flipped');
-                  b.card.classList.remove('flipped');
-                  flipped = [];
-                  locked = false;
-                  if (moves >= maxMoves) showResult(false, matched * 15, `Out of moves! Matched ${matched}/${pairsCount}.`);
-                }, 620);
-                registerCleanup(() => clearTimeout(t));
-                return;
-              }
-              if (moves >= maxMoves && matched < pairsCount) showResult(false, matched * 15, `Out of moves! Matched ${matched}/${pairsCount}.`);
-            }
-          };
-          grid.appendChild(card);
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.78);
+          ctx.lineTo(w, h * 0.78);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+          ctx.stroke();
         });
-      },
+        previewAnimId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
 
-      /* 4. SNAKE ARENA HD (Highly Detailed Snake + Glossy Apple + 60fps Particles) */
-      snake(level) {
-        const size = 18;
-        const cell = 22;
-        const { canvas, ctx, w, h } = createHDCanvas(size * cell, size * cell);
-        stageBody.appendChild(canvas);
+    function updateWalletUI() {
+      const bal = roundMoney(appState.balance);
+      document.getElementById('ui-balance').textContent = `$${bal.toFixed(2)}`;
+      document.getElementById('modal-balance').textContent = `$${bal.toFixed(2)}`;
+      document.getElementById('ui-total-levels').textContent = appState.totalCleared;
+      const capped = Math.min(bal, MAX_WITHDRAW_LIMIT);
+      document.getElementById('ui-limit-text').textContent = `$${capped.toFixed(2)} / $10.00`;
+      document.getElementById('ui-limit-bar').style.width = `${(capped / MAX_WITHDRAW_LIMIT) * 100}%`;
+    }
 
-        const targetFood = 4 + level * 2;
-        const stepInterval = Math.max(85, 165 - level * 16);
-        const obsCount = (level - 1) * 3;
-        const particles = createParticles();
+    /* ============================================================
+       4. WITHDRAWAL MODAL LOGIC ($10 MAX LIMIT)
+    ============================================================ */
+    function openWithdrawModal() {
+      updateWalletUI();
+      renderWithdrawalHistory();
+      document.getElementById('withdraw-modal').classList.add('open');
+    }
 
-        hudGoal.textContent = `Goal: Eat ${targetFood} apples`;
-        hudScore.textContent = `Apples: 0/${targetFood}`;
-        hudExtra.textContent = `Obstacles: ${obsCount}`;
+    function closeWithdrawModal() {
+      document.getElementById('withdraw-modal').classList.remove('open');
+    }
 
-        let snake = [{ x: 5, y: 9 }, { x: 4, y: 9 }, { x: 3, y: 9 }];
-        let dir = { x: 1, y: 0 };
-        let nextDir = { x: 1, y: 0 };
-        let eaten = 0;
+    function setWdAmount(val) {
+      const input = document.getElementById('wd-amount');
+      if (val === 'MAX') {
+        const maxAllowed = Math.min(appState.balance, MAX_WITHDRAW_LIMIT);
+        input.value = roundMoney(maxAllowed).toFixed(2);
+      } else {
+        input.value = Number(val).toFixed(2);
+      }
+    }
 
-        const obstacles = [];
-        while (obstacles.length < obsCount) {
-          const ox = Math.floor(Math.random() * size);
-          const oy = Math.floor(Math.random() * size);
-          if (oy === 9 && ox >= 1 && ox <= 11) continue;
-          if (!obstacles.some(o => o.x === ox && o.y === oy)) obstacles.push({ x: ox, y: oy });
+    function handleWithdraw(e) {
+      e.preventDefault();
+      const amount = roundMoney(parseFloat(document.getElementById('wd-amount').value));
+      const method = document.getElementById('wd-method').value;
+      const account = document.getElementById('wd-account').value.trim();
+
+      if (isNaN(amount) || amount < 0.08) {
+        alert('Minimum withdrawal is $0.08 (1 cleared level).');
+        return;
+      }
+      if (amount > MAX_WITHDRAW_LIMIT) {
+        alert(`Maximum withdrawal limit is $${MAX_WITHDRAW_LIMIT.toFixed(2)} per transaction.`);
+        return;
+      }
+      if (amount > appState.balance) {
+        alert(`Insufficient balance! Your current balance is $${appState.balance.toFixed(2)}. Clear more levels to earn +$0.08 each!`);
+        return;
+      }
+
+      appState.balance = roundMoney(appState.balance - amount);
+      appState.withdrawals.unshift({
+        id: 'WD-' + Math.floor(100000 + Math.random() * 900000),
+        amount,
+        method,
+        account,
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      if (appState.withdrawals.length > 8) appState.withdrawals.pop();
+
+      saveState();
+      renderWithdrawalHistory();
+      playWinFanfare();
+      showToast(`Withdrawal of $${amount.toFixed(2)} via ${method} submitted!`);
+      document.getElementById('wd-amount').value = '';
+    }
+
+    function renderWithdrawalHistory() {
+      const list = document.getElementById('wd-history');
+      if (!appState.withdrawals.length) {
+        list.innerHTML = `<span style="color: var(--text-muted); font-size: 0.82rem;">No withdrawals yet. Clear any game level to earn $0.08!</span>`;
+        return;
+      }
+      list.innerHTML = `<strong style="font-size: 0.88rem; color: var(--sky-cyan);">Recent Withdrawals</strong>` +
+        appState.withdrawals.map(w => `
+          <div class="history-item">
+            <div>
+              <strong>$${w.amount.toFixed(2)}</strong> • ${w.method}
+              <div style="color: var(--text-muted); font-size: 0.74rem;">${w.account} (${w.date})</div>
+            </div>
+            <span style="color: var(--emerald); font-weight: 700;">✓ Requested</span>
+          </div>
+        `).join('');
+    }
+
+    /* ============================================================
+       5. FULL HD 1920x1080 GAME STAGE CONTROLLER
+    ============================================================ */
+    const hdCanvas = document.getElementById('hd-game-canvas');
+    const hdCtx = hdCanvas.getContext('2d');
+    const W = 1920, H = 1080;
+
+    let activeGameIdx = null;
+    let activeCleanup = null;
+    const keys = {};
+    const pointer = { x: W / 2, y: H / 2, down: false, active: false };
+
+    window.addEventListener('keydown', e => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key) || e.code === 'Space') {
+        if (activeGameIdx !== null) e.preventDefault();
+      }
+      keys[e.code] = true;
+      keys[e.key] = true;
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(e.code)) {
+        pointer.active = false;
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      keys[e.code] = false;
+      keys[e.key] = false;
+    });
+
+    function virtualKey(code, pressed) {
+      keys[code] = pressed;
+      if (pressed) pointer.active = false;
+    }
+
+    function updatePointerPos(clientX, clientY) {
+      const rect = hdCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointer.x = ((clientX - rect.left) / rect.width) * W;
+      pointer.y = ((clientY - rect.top) / rect.height) * H;
+      pointer.active = true;
+    }
+
+    hdCanvas.addEventListener('pointermove', e => updatePointerPos(e.clientX, e.clientY));
+    hdCanvas.addEventListener('pointerdown', e => {
+      updatePointerPos(e.clientX, e.clientY);
+      pointer.down = true;
+    });
+    window.addEventListener('pointerup', () => { pointer.down = false; });
+
+    function launchGame(idx) {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      activeGameIdx = idx;
+      if (previewAnimId) { cancelAnimationFrame(previewAnimId); previewAnimId = null; }
+      document.getElementById('hub-view').style.display = 'none';
+      document.getElementById('game-stage-view').style.display = 'flex';
+      document.getElementById('stage-game-title').textContent = `${GAMES[idx].icon} ${GAMES[idx].title}`;
+      document.getElementById('stage-controls-hint').textContent = GAMES[idx].hint;
+      startLevel(idx, appState.levels[idx] || 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitToHub() {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      activeGameIdx = null;
+      hideOverlay();
+      document.getElementById('game-stage-view').style.display = 'none';
+      document.getElementById('hub-view').style.display = 'block';
+      renderGamesGrid();
+    }
+
+    function restartCurrentLevel() {
+      if (activeGameIdx === null) return;
+      startLevel(activeGameIdx, appState.levels[activeGameIdx] || 1);
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('canvas-shell');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function setObjectiveText(text) {
+      document.getElementById('stage-objective-pill').textContent = text;
+    }
+
+    function hideOverlay() {
+      document.getElementById('stage-overlay').classList.remove('active');
+    }
+
+    function handleLevelCleared(idx, clearedLevel) {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      appState.balance = roundMoney(appState.balance + REWARD_PER_LEVEL);
+      appState.totalCleared += 1;
+      appState.levels[idx] = clearedLevel + 1;
+      saveState();
+      playWinFanfare();
+      showToast(`Level ${clearedLevel} Clear! +$0.08 Earned!`);
+
+      document.getElementById('ov-title').textContent = `🎉 Level ${clearedLevel} Cleared!`;
+      document.getElementById('ov-desc').textContent = `Awesome run on ${GAMES[idx].title}! Your wallet balance is now $${appState.balance.toFixed(2)}.`;
+      const rewardChip = document.getElementById('ov-reward');
+      rewardChip.textContent = '+$0.08 Earned!';
+      rewardChip.style.display = 'inline-block';
+
+      const btn = document.getElementById('ov-primary-btn');
+      btn.textContent = `Play Level ${clearedLevel + 1} →`;
+      btn.onclick = () => startLevel(idx, clearedLevel + 1);
+      document.getElementById('stage-overlay').classList.add('active');
+    }
+
+    function handleGameOver(idx, level, reason = 'Shields depleted! Try again.') {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      playTone(160, 0.3, 'sawtooth', 0.14);
+      document.getElementById('ov-title').textContent = `💥 Level ${level} Failed`;
+      document.getElementById('ov-desc').textContent = reason;
+      document.getElementById('ov-reward').style.display = 'none';
+
+      const btn = document.getElementById('ov-primary-btn');
+      btn.textContent = `↻ Retry Level ${level}`;
+      btn.onclick = () => startLevel(idx, level);
+      document.getElementById('stage-overlay').classList.add('active');
+    }
+
+    function startLevel(idx, level) {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      hideOverlay();
+      pointer.active = false;
+      pointer.down = false;
+      document.getElementById('stage-level-pill').textContent = `Level ${level}`;
+      const builders = [
+        initSkyBreaker,
+        initAeroStrike,
+        initCyberSnake,
+        initFlappyJet,
+        initOrbitDodge,
+        initCrystalCatcher,
+        initMemoryMatrix,
+        initSkyRunner,
+        initAstroBlast,
+        initBubblePop
+      ];
+      activeCleanup = builders[idx](level, {
+        win: () => handleLevelCleared(idx, level),
+        lose: (msg) => handleGameOver(idx, level, msg),
+        obj: setObjectiveText
+      });
+    }
+
+    /* Shared Canvas Helpers */
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawSkyStageBG(ctx, t = 0) {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#021226');
+      grad.addColorStop(0.55, '#072a4f');
+      grad.addColorStop(1, '#0b467a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.08)';
+      ctx.lineWidth = 2;
+      const offset = (t * 40) % 120;
+      for (let x = 0; x < W; x += 120) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = offset; y < H; y += 120) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+    }
+
+    function drawHUDText(ctx, text, x = 40, y = 55, color = '#e0f2fe', size = 34) {
+      ctx.font = `700 ${size}px Segoe UI, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
+
+    /* ============================================================
+       6. THE 10 FULL HD MULTI-LEVEL GAMES
+    ============================================================ */
+
+    // GAME 0: SKY NEON BREAKER
+    function initSkyBreaker(level, cb) {
+      let animId, stopped = false;
+      const paddle = { w: Math.max(180, 290 - level * 12), h: 24, x: W / 2 - 130, y: H - 75 };
+      const speed = 11 + Math.min(level * 1.1, 10);
+      const ball = { x: W / 2, y: H - 120, r: 16, vx: speed * 0.72, vy: -speed * 0.72 };
+      let lives = 3;
+      const rows = Math.min(3 + Math.floor(level / 2), 6);
+      const cols = 10;
+      const bricks = [];
+      const bw = 156, bh = 44, gap = 18, startX = (W - (cols * bw + (cols - 1) * gap)) / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          bricks.push({ x: startX + c * (bw + gap), y: 120 + r * (bh + gap), w: bw, h: bh, alive: true, hue: 190 + r * 20 });
+        }
+      }
+      const total = bricks.length;
+      let broken = 0;
+      const sparks = [];
+      cb.obj(`Bricks: 0 / ${total} | Lives: ${lives}`);
+
+      function loop(now) {
+        if (stopped) return;
+        const t = now * 0.001;
+        if (keys['ArrowLeft'] || keys['KeyA']) paddle.x -= 20;
+        if (keys['ArrowRight'] || keys['KeyD']) paddle.x += 20;
+        if (pointer.active) {
+          paddle.x += (pointer.x - paddle.w / 2 - paddle.x) * 0.25;
+        }
+        paddle.x = Math.max(20, Math.min(W - paddle.w - 20, paddle.x));
+
+        ball.x += ball.vx; ball.y += ball.vy;
+        if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; playTone(320, 0.04); }
+        if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -1; playTone(320, 0.04); }
+        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; playTone(320, 0.04); }
+
+        if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
+            ball.x >= paddle.x - 10 && ball.x <= paddle.x + paddle.w + 10) {
+          const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+          const angle = Math.max(-1.1, Math.min(1.1, hit * (Math.PI / 3)));
+          const mag = Math.hypot(ball.vx, ball.vy);
+          ball.vx = Math.sin(angle) * mag;
+          ball.vy = -Math.cos(angle) * mag;
+          ball.y = paddle.y - ball.r - 1;
+          playTone(480, 0.06);
         }
 
-        function spawnFood() {
-          while (true) {
-            const fx = Math.floor(Math.random() * size);
-            const fy = Math.floor(Math.random() * size);
-            if (!snake.some(s => s.x === fx && s.y === fy) && !obstacles.some(o => o.x === fx && o.y === fy)) {
-              return { x: fx, y: fy };
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+            b.alive = false;
+            ball.vy *= -1;
+            broken++;
+            playTone(620 + broken * 8, 0.06, 'triangle');
+            for (let i = 0; i < 10; i++) {
+              sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 14, life: 1 });
             }
+            cb.obj(`Bricks: ${broken} / ${total} | Lives: ${lives}`);
+            if (broken >= total) { stopped = true; cb.win(); return; }
+            break;
           }
         }
-        let food = spawnFood();
 
-        function setDirection(dx, dy) {
-          if (dx === -dir.x && dy === -dir.y) return;
-          nextDir = { x: dx, y: dy };
+        if (ball.y > H + 40) {
+          lives--;
+          playTone(180, 0.2, 'sawtooth');
+          if (lives <= 0) { stopped = true; cb.lose('Out of plasma balls!'); return; }
+          ball.x = paddle.x + paddle.w / 2; ball.y = H - 130; ball.vy = -Math.abs(ball.vy);
+          cb.obj(`Bricks: ${broken} / ${total} | Lives: ${lives}`);
         }
-        const onKey = (e) => {
-          if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
-          if (e.key === 'ArrowUp' || e.key === 'w') setDirection(0, -1);
-          if (e.key === 'ArrowDown' || e.key === 's') setDirection(0, 1);
-          if (e.key === 'ArrowLeft' || e.key === 'a') setDirection(-1, 0);
-          if (e.key === 'ArrowRight' || e.key === 'd') setDirection(1, 0);
-        };
-        window.addEventListener('keydown', onKey);
-        registerCleanup(() => window.removeEventListener('keydown', onKey));
 
-        // Mobile D-Pad
-        const pad = document.createElement('div');
-        pad.className = 'controls-row';
-        pad.innerHTML = `
-          <button class="btn-ghost" data-d="L">◀</button>
-          <button class="btn-ghost" data-d="U">▲</button>
-          <button class="btn-ghost" data-d="D">▼</button>
-          <button class="btn-ghost" data-d="R">▶</button>
-        `;
-        pad.querySelector('[data-d="L"]').onclick = () => setDirection(-1, 0);
-        pad.querySelector('[data-d="U"]').onclick = () => setDirection(0, -1);
-        pad.querySelector('[data-d="D"]').onclick = () => setDirection(0, 1);
-        pad.querySelector('[data-d="R"]').onclick = () => setDirection(1, 0);
-        stageBody.appendChild(pad);
+        drawSkyStageBG(hdCtx, t);
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          hdCtx.fillStyle = `hsla(${b.hue}, 90%, 60%, 0.88)`;
+          hdCtx.shadowColor = `hsl(${b.hue}, 100%, 65%)`;
+          hdCtx.shadowBlur = 16;
+          drawRoundedRect(hdCtx, b.x, b.y, b.w, b.h, 10);
+          hdCtx.fill();
+        }
+        hdCtx.shadowBlur = 22;
+        hdCtx.fillStyle = '#7dd3fc';
+        hdCtx.shadowColor = '#38bdf8';
+        drawRoundedRect(hdCtx, paddle.x, paddle.y, paddle.w, paddle.h, 12);
+        hdCtx.fill();
 
-        let lastTime = performance.now();
-        let acc = 0;
-        let animId;
+        hdCtx.fillStyle = '#ffffff';
+        hdCtx.shadowColor = '#fbbf24';
+        hdCtx.beginPath();
+        hdCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
 
-        function stepLogic() {
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.life -= 0.04;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          hdCtx.fillStyle = `rgba(125, 211, 252, ${s.life})`;
+          hdCtx.fillRect(s.x, s.y, 7, 7);
+        }
+        drawHUDText(hdCtx, `❤️ ${lives}   🧱 ${broken}/${total}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 1: AERO STRIKE X
+    function initAeroStrike(level, cb) {
+      let animId, stopped = false;
+      const jet = { x: W / 2, y: H - 140, hp: 3 };
+      const targetKills = 10 + level * 4;
+      let kills = 0, frame = 0;
+      const bullets = [], enemies = [], puffs = [];
+      cb.obj(`Drones: 0 / ${targetKills} | HP: 3`);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        if (keys['ArrowLeft'] || keys['KeyA']) jet.x -= 16;
+        if (keys['ArrowRight'] || keys['KeyD']) jet.x += 16;
+        if (keys['ArrowUp'] || keys['KeyW']) jet.y -= 14;
+        if (keys['ArrowDown'] || keys['KeyS']) jet.y += 14;
+        if (pointer.active) {
+          jet.x += (pointer.x - jet.x) * 0.16;
+          jet.y += (Math.max(220, pointer.y) - jet.y) * 0.16;
+        }
+        jet.x = Math.max(60, Math.min(W - 60, jet.x));
+        jet.y = Math.max(220, Math.min(H - 70, jet.y));
+
+        if (frame % (keys['Space'] ? 6 : 11) === 0) {
+          bullets.push({ x: jet.x - 20, y: jet.y - 40, vy: -26 });
+          bullets.push({ x: jet.x + 20, y: jet.y - 40, vy: -26 });
+          playTone(760, 0.03, 'square', 0.04);
+        }
+
+        const spawnEvery = Math.max(16, 40 - level * 2);
+        if (frame % spawnEvery === 0) {
+          enemies.push({
+            x: 90 + Math.random() * (W - 180),
+            y: -50,
+            vy: 4.5 + level * 0.55,
+            vx: (Math.random() - 0.5) * 3,
+            r: 36,
+            hp: level > 3 ? 2 : 1
+          });
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        hdCtx.fillStyle = '#7dd3fc';
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          const b = bullets[i];
+          b.y += b.vy;
+          hdCtx.fillRect(b.x - 4, b.y, 8, 28);
+          if (b.y < -30) bullets.splice(i, 1);
+        }
+
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const e = enemies[i];
+          e.y += e.vy;
+          e.x += e.vx;
+          if (e.x < 50 || e.x > W - 50) e.vx *= -1;
+
+          // Bullet hits
+          let destroyed = false;
+          for (let j = bullets.length - 1; j >= 0; j--) {
+            const b = bullets[j];
+            if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + 14) {
+              bullets.splice(j, 1);
+              e.hp--;
+              if (e.hp <= 0) {
+                destroyed = true;
+                kills++;
+                playTone(300 + kills * 12, 0.07, 'triangle', 0.09);
+                for (let k = 0; k < 10; k++) {
+                  puffs.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12, life: 1 });
+                }
+                enemies.splice(i, 1);
+                cb.obj(`Drones: ${kills} / ${targetKills} | HP: ${jet.hp}`);
+                if (kills >= targetKills) { stopped = true; cb.win(); return; }
+                break;
+              }
+            }
+          }
+          if (destroyed) continue;
+
+          // Jet collision or breach
+          if (Math.hypot(e.x - jet.x, e.y - jet.y) < e.r + 34 || e.y > H + 40) {
+            enemies.splice(i, 1);
+            jet.hp--;
+            playTone(150, 0.18, 'sawtooth', 0.12);
+            cb.obj(`Drones: ${kills} / ${targetKills} | HP: ${jet.hp}`);
+            if (jet.hp <= 0) { stopped = true; cb.lose('Your Aero Jet hull was destroyed!'); return; }
+            continue;
+          }
+
+          hdCtx.fillStyle = e.hp > 1 ? '#fbbf24' : '#fb7185';
+          hdCtx.beginPath();
+          hdCtx.moveTo(e.x, e.y + e.r);
+          hdCtx.lineTo(e.x - e.r, e.y - e.r);
+          hdCtx.lineTo(e.x + e.r, e.y - e.r);
+          hdCtx.closePath();
+          hdCtx.fill();
+        }
+
+        // Draw Player Jet
+        hdCtx.shadowColor = '#38bdf8';
+        hdCtx.shadowBlur = 24;
+        hdCtx.fillStyle = '#e0f2fe';
+        hdCtx.beginPath();
+        hdCtx.moveTo(jet.x, jet.y - 48);
+        hdCtx.lineTo(jet.x - 44, jet.y + 34);
+        hdCtx.lineTo(jet.x, jet.y + 14);
+        hdCtx.lineTo(jet.x + 44, jet.y + 34);
+        hdCtx.closePath();
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
+
+        for (let i = puffs.length - 1; i >= 0; i--) {
+          const p = puffs[i];
+          p.x += p.vx; p.y += p.vy; p.life -= 0.05;
+          if (p.life <= 0) { puffs.splice(i, 1); continue; }
+          hdCtx.fillStyle = `rgba(251, 191, 36, ${p.life})`;
+          hdCtx.fillRect(p.x, p.y, 8, 8);
+        }
+
+        drawHUDText(hdCtx, `❤️ ${jet.hp}   ✈️ ${kills}/${targetKills}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 2: CYBER SNAKE HD
+    function initCyberSnake(level, cb) {
+      let animId, stopped = false;
+      const cell = 60;
+      const cols = Math.floor(W / cell); // 32
+      const rows = Math.floor(H / cell); // 18
+      let snake = [{ x: 10, y: 9 }, { x: 9, y: 9 }, { x: 8, y: 9 }];
+      let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
+      const target = 6 + level * 2;
+      let eaten = 0;
+      const walls = [];
+      const wallCount = Math.min((level - 1) * 2, 16);
+      for (let i = 0; i < wallCount; i++) {
+        const wx = 3 + Math.floor(Math.random() * (cols - 6));
+        const wy = 2 + Math.floor(Math.random() * (rows - 4));
+        if (Math.abs(wx - 10) > 4 || Math.abs(wy - 9) > 2) walls.push({ x: wx, y: wy });
+      }
+      let food = spawnFood();
+      let lastStep = 0;
+      const stepMs = Math.max(65, 130 - level * 6);
+      cb.obj(`Cores: 0 / ${target}`);
+
+      function spawnFood() {
+        while (true) {
+          const fx = Math.floor(Math.random() * cols);
+          const fy = Math.floor(Math.random() * rows);
+          if (!snake.some(s => s.x === fx && s.y === fy) && !walls.some(w => w.x === fx && w.y === fy)) {
+            return { x: fx, y: fy };
+          }
+        }
+      }
+
+      function loop(now) {
+        if (stopped) return;
+        if ((keys['ArrowUp'] || keys['KeyW']) && dir.y === 0) nextDir = { x: 0, y: -1 };
+        else if ((keys['ArrowDown'] || keys['KeyS']) && dir.y === 0) nextDir = { x: 0, y: 1 };
+        else if ((keys['ArrowLeft'] || keys['KeyA']) && dir.x === 0) nextDir = { x: -1, y: 0 };
+        else if ((keys['ArrowRight'] || keys['KeyD']) && dir.x === 0) nextDir = { x: 1, y: 0 };
+
+        if (now - lastStep >= stepMs) {
+          lastStep = now;
           dir = nextDir;
           const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-          const hitWall = head.x < 0 || head.y < 0 || head.x >= size || head.y >= size;
-          const hitSelf = snake.some(s => s.x === head.x && s.y === head.y);
-          const hitObs = obstacles.some(o => o.x === head.x && o.y === head.y);
-
-          if (hitWall || hitSelf || hitObs) {
-            showResult(false, eaten * 15, `Crashed! Ate ${eaten}/${targetFood} apples.`);
-            return false;
+          if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows ||
+              snake.some(s => s.x === head.x && s.y === head.y) ||
+              walls.some(w => w.x === head.x && w.y === head.y)) {
+            stopped = true;
+            cb.lose('Cyber Snake crashed into a barrier!');
+            return;
           }
-
           snake.unshift(head);
           if (head.x === food.x && head.y === food.y) {
             eaten++;
-            particles.spawn(food.x * cell + cell / 2, food.y * cell + cell / 2, '#ff4d6d', 18, 3.6);
-            hudScore.textContent = `Apples: ${eaten}/${targetFood}`;
-            if (eaten >= targetFood) {
-              showResult(true, eaten * 20, `HD Snake Master! Ate all ${targetFood} apples.`);
-              return false;
-            }
+            playTone(580 + eaten * 25, 0.08, 'triangle');
+            cb.obj(`Cores: ${eaten} / ${target}`);
+            if (eaten >= target) { stopped = true; cb.win(); return; }
             food = spawnFood();
           } else {
             snake.pop();
           }
-          return true;
         }
 
-        function drawHDApple(cx, cy, t) {
-          const pulse = 1 + Math.sin(t * 0.006) * 0.08;
-          const r = cell * 0.4 * pulse;
-          ctx.save();
-          // Glow
-          ctx.shadowColor = '#ef4444';
-          ctx.shadowBlur = 14;
-          const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.15, cx, cy, r);
-          grad.addColorStop(0, '#ff8fa3');
-          grad.addColorStop(0.45, '#ef4444');
-          grad.addColorStop(1, '#991b1b');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(cx, cy + 1, r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        drawSkyStageBG(hdCtx, now * 0.001);
+        for (const w of walls) {
+          hdCtx.fillStyle = '#fb7185';
+          drawRoundedRect(hdCtx, w.x * cell + 6, w.y * cell + 6, cell - 12, cell - 12, 10);
+          hdCtx.fill();
+        }
+        hdCtx.shadowColor = '#fbbf24';
+        hdCtx.shadowBlur = 22;
+        hdCtx.fillStyle = '#fbbf24';
+        hdCtx.beginPath();
+        hdCtx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.34, 0, Math.PI * 2);
+        hdCtx.fill();
 
-          // Gloss shine
-          ctx.fillStyle = 'rgba(255,255,255,0.65)';
-          ctx.beginPath();
-          ctx.ellipse(cx - r * 0.32, cy - r * 0.25, r * 0.22, r * 0.12, -0.6, 0, Math.PI * 2);
-          ctx.fill();
+        hdCtx.shadowColor = '#38bdf8';
+        snake.forEach((s, idx) => {
+          hdCtx.fillStyle = idx === 0 ? '#ffffff' : '#38bdf8';
+          drawRoundedRect(hdCtx, s.x * cell + 4, s.y * cell + 4, cell - 8, cell - 8, 14);
+          hdCtx.fill();
+        });
+        hdCtx.shadowBlur = 0;
+        drawHUDText(hdCtx, `🐍 ${eaten}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
 
-          // Stem & Leaf
-          ctx.strokeStyle = '#92400e';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - r + 2);
-          ctx.lineTo(cx + 2, cy - r - 4);
-          ctx.stroke();
+    // GAME 3: SKY FLAPPY JET
+    function initFlappyJet(level, cb) {
+      let animId, stopped = false;
+      const jet = { x: 360, y: H / 2, vy: 0 };
+      const targetGates = 5 + level * 2;
+      let passed = 0, frame = 0;
+      const gapSize = Math.max(220, 340 - level * 12);
+      const pipeSpeed = 8 + level * 0.7;
+      const pipes = [];
+      cb.obj(`Gates: 0 / ${targetGates}`);
 
-          ctx.fillStyle = '#4ade80';
-          ctx.beginPath();
-          ctx.ellipse(cx + 5, cy - r - 2, 4.5, 2.3, -0.4, 0, Math.PI * 2);
-          ctx.fill();
+      function thrust() {
+        if (stopped) return;
+        jet.vy = -13.5;
+        playTone(460, 0.05, 'sine', 0.08);
+      }
+      function onKey(e) { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') thrust(); }
+      function onTap() { thrust(); }
+      window.addEventListener('keydown', onKey);
+      hdCanvas.addEventListener('pointerdown', onTap);
+
+      let spaceLatch = false;
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        if ((keys['Space'] || keys['ArrowUp']) && !spaceLatch) { thrust(); spaceLatch = true; }
+        if (!keys['Space'] && !keys['ArrowUp']) spaceLatch = false;
+
+        jet.vy += 0.62;
+        jet.y += jet.vy;
+
+        if (frame % Math.max(70, 105 - level * 3) === 0 || pipes.length === 0) {
+          const topH = 140 + Math.random() * (H - gapSize - 280);
+          pipes.push({ x: W + 80, w: 120, topH, scored: false });
         }
 
-        function drawHDSnake(t) {
-          // Draw connected rounded segments from tail to head
-          for (let i = snake.length - 1; i >= 0; i--) {
-            const s = snake[i];
-            const cx = s.x * cell + cell / 2;
-            const cy = s.y * cell + cell / 2;
-            const ratio = i / Math.max(1, snake.length - 1);
-            const radius = i === 0 ? cell * 0.48 : cell * (0.44 - ratio * 0.12);
+        drawSkyStageBG(hdCtx, now * 0.001);
 
-            const segGrad = ctx.createRadialGradient(cx - 2, cy - 3, 2, cx, cy, radius);
-            if (i === 0) {
-              segGrad.addColorStop(0, '#67e8f9');
-              segGrad.addColorStop(0.6, '#06b6d4');
-              segGrad.addColorStop(1, '#0e7490');
-            } else {
-              segGrad.addColorStop(0, '#86efac');
-              segGrad.addColorStop(0.55, '#22c55e');
-              segGrad.addColorStop(1, '#14532d');
-            }
+        for (let i = pipes.length - 1; i >= 0; i--) {
+          const p = pipes[i];
+          p.x -= pipeSpeed;
+          hdCtx.fillStyle = '#0ea5e9';
+          hdCtx.shadowColor = '#38bdf8';
+          hdCtx.shadowBlur = 16;
+          drawRoundedRect(hdCtx, p.x, 0, p.w, p.topH, 12); hdCtx.fill();
+          drawRoundedRect(hdCtx, p.x, p.topH + gapSize, p.w, H - (p.topH + gapSize), 12); hdCtx.fill();
+          hdCtx.shadowBlur = 0;
 
-            ctx.save();
-            ctx.fillStyle = segGrad;
-            if (i === 0) {
-              ctx.shadowColor = '#22d3ee';
-              ctx.shadowBlur = 12;
-            }
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Subtle scale stripe on body
-            if (i > 0 && i % 2 === 0) {
-              ctx.fillStyle = 'rgba(255,255,255,0.16)';
-              ctx.beginPath();
-              ctx.arc(cx, cy, radius * 0.45, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.restore();
-
-            // Head details: Eyes + Flicking Forked Tongue
-            if (i === 0) {
-              const ex = dir.x, ey = dir.y;
-              const px = -ey, py = ex; // perpendicular
-
-              // Tongue flick
-              if (Math.sin(t * 0.015) > 0.15) {
-                const tx = cx + ex * (radius + 6);
-                const ty = cy + ey * (radius + 6);
-                ctx.strokeStyle = '#fb7185';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(cx + ex * (radius - 2), cy + ey * (radius - 2));
-                ctx.lineTo(tx, ty);
-                ctx.lineTo(tx + ex * 3 + px * 2.5, ty + ey * 3 + py * 2.5);
-                ctx.moveTo(tx, ty);
-                ctx.lineTo(tx + ex * 3 - px * 2.5, ty + ey * 3 - py * 2.5);
-                ctx.stroke();
-              }
-
-              // Two expressive eyes
-              [-1, 1].forEach(side => {
-                const eyeX = cx + ex * 3 + px * side * 4.5;
-                const eyeY = cy + ey * 3 + py * side * 4.5;
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(eyeX, eyeY, 3.2, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#090d16';
-                ctx.beginPath();
-                ctx.arc(eyeX + ex * 1.1, eyeY + ey * 1.1, 1.6, 0, Math.PI * 2);
-                ctx.fill();
-              });
+          if (!p.scored && p.x + p.w < jet.x) {
+            p.scored = true;
+            passed++;
+            playTone(680, 0.07, 'triangle');
+            cb.obj(`Gates: ${passed} / ${targetGates}`);
+            if (passed >= targetGates) { stopped = true; cb.win(); return; }
+          }
+          if (jet.x + 28 > p.x && jet.x - 28 < p.x + p.w) {
+            if (jet.y - 26 < p.topH || jet.y + 26 > p.topH + gapSize) {
+              stopped = true; cb.lose('Jet clipped a sky tower!'); return;
             }
           }
+          if (p.x + p.w < -40) pipes.splice(i, 1);
         }
 
-        function render(now) {
-          const dt = now - lastTime;
-          lastTime = now;
-          acc += dt;
-          while (acc >= stepInterval) {
-            acc -= stepInterval;
-            if (!stepLogic()) return;
-          }
-
-          // Background cyber-grass checkerboard
-          for (let gx = 0; gx < size; gx++) {
-            for (let gy = 0; gy < size; gy++) {
-              ctx.fillStyle = (gx + gy) % 2 === 0 ? '#091426' : '#0c192f';
-              ctx.fillRect(gx * cell, gy * cell, cell, cell);
-            }
-          }
-
-          // 3D Beveled Obstacles
-          obstacles.forEach(o => {
-            const ox = o.x * cell + 2, oy = o.y * cell + 2, s = cell - 4;
-            const g = ctx.createLinearGradient(ox, oy, ox + s, oy + s);
-            g.addColorStop(0, '#94a3b8');
-            g.addColorStop(1, '#334155');
-            ctx.fillStyle = g;
-            ctx.fillRect(ox, oy, s, s);
-            ctx.strokeStyle = '#f59e0b';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(ox + 1, oy + 1, s - 2, s - 2);
-          });
-
-          drawHDApple(food.x * cell + cell / 2, food.y * cell + cell / 2, now);
-          drawHDSnake(now);
-          particles.updateAndDraw(ctx);
-
-          animId = requestAnimationFrame(render);
-        }
-        animId = requestAnimationFrame(render);
-        registerCleanup(() => cancelAnimationFrame(animId));
-      },
-
-      /* 5. BRICK BREAKER HD */
-      brickBreaker(level) {
-        const { canvas, ctx, w, h } = createHDCanvas(400, 340);
-        stageBody.appendChild(canvas);
-        const particles = createParticles();
-
-        let lives = 3, score = 0;
-        const paddleW = Math.max(66, 98 - level * 6);
-        let paddleX = (w - paddleW) / 2;
-        const speed = 2.7 + level * 0.45;
-        let ball = { x: 200, y: 260, dx: speed, dy: -speed, r: 7.5 };
-        let trail = [];
-
-        const rowColors = [
-          ['#f43f5e', '#be123c'],
-          ['#f59e0b', '#b45309'],
-          ['#22c55e', '#15803d'],
-          ['#38bdf8', '#0284c7'],
-          ['#a855f7', '#6b21a8']
-        ];
-        const rows = Math.min(5, 1 + level);
-        const cols = 7;
-        const bricks = [];
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const hp = (level >= 4 && r === 0) ? 2 : 1;
-            bricks.push({ x: 14 + c * 54, y: 28 + r * 24, w: 48, h: 17, hp, maxHp: hp, col: rowColors[r % rowColors.length] });
-          }
+        if (jet.y < 25 || jet.y > H - 25) {
+          stopped = true; cb.lose('Jet flew out of safe altitude!'); return;
         }
 
-        hudGoal.textContent = `Goal: Break ${bricks.length} bricks`;
-        hudScore.textContent = `Score: 0`;
-        hudExtra.textContent = `Lives: ❤️❤️❤️`;
+        hdCtx.fillStyle = '#fbbf24';
+        hdCtx.shadowColor = '#fbbf24';
+        hdCtx.shadowBlur = 20;
+        hdCtx.beginPath();
+        hdCtx.arc(jet.x, jet.y, 32, 0, Math.PI * 2);
+        hdCtx.fill();
+        hdCtx.fillStyle = '#ffffff';
+        hdCtx.beginPath();
+        hdCtx.moveTo(jet.x + 42, jet.y);
+        hdCtx.lineTo(jet.x - 24, jet.y - 22);
+        hdCtx.lineTo(jet.x - 24, jet.y + 22);
+        hdCtx.closePath();
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
 
-        let moveDir = 0;
-        const onKeyDown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'a') moveDir = -1; if (e.key === 'ArrowRight' || e.key === 'd') moveDir = 1; };
-        const onKeyUp = () => moveDir = 0;
-        const onPointer = (e) => {
-          const rect = canvas.getBoundingClientRect();
-          const px = (e.clientX - rect.left) * (w / rect.width);
-          paddleX = Math.max(0, Math.min(w - paddleW, px - paddleW / 2));
+        drawHUDText(hdCtx, `🚀 ${passed}/${targetGates}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        window.removeEventListener('keydown', onKey);
+        hdCanvas.removeEventListener('pointerdown', onTap);
+      };
+    }
+
+    // GAME 4: ORBIT DODGE
+    function initOrbitDodge(level, cb) {
+      let animId, stopped = false;
+      const p = { x: W / 2, y: H / 2, r: 28 };
+      const target = 6 + level * 2;
+      let score = 0;
+      let star = { x: 300 + Math.random() * (W - 600), y: 200 + Math.random() * (H - 400) };
+      const orbCount = Math.min(4 + level * 2, 18);
+      const orbs = Array.from({ length: orbCount }, () => {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 6 + level * 0.7;
+        return {
+          x: Math.random() < 0.5 ? 100 : W - 100,
+          y: 100 + Math.random() * (H - 200),
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 24
         };
-        window.addEventListener('keydown', onKeyDown);
-        window.addEventListener('keyup', onKeyUp);
-        canvas.addEventListener('pointermove', onPointer);
-        canvas.addEventListener('pointerdown', onPointer);
-        registerCleanup(() => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); });
+      });
+      cb.obj(`Stars: 0 / ${target}`);
 
-        let animId;
-        function frame() {
-          paddleX = Math.max(0, Math.min(w - paddleW, paddleX + moveDir * 6.5));
-          ball.x += ball.dx;
-          ball.y += ball.dy;
-          trail.push({ x: ball.x, y: ball.y });
-          if (trail.length > 8) trail.shift();
+      function loop(now) {
+        if (stopped) return;
+        if (keys['ArrowLeft'] || keys['KeyA']) p.x -= 14;
+        if (keys['ArrowRight'] || keys['KeyD']) p.x += 14;
+        if (keys['ArrowUp'] || keys['KeyW']) p.y -= 14;
+        if (keys['ArrowDown'] || keys['KeyS']) p.y += 14;
+        if (pointer.active) {
+          p.x += (pointer.x - p.x) * 0.18;
+          p.y += (pointer.y - p.y) * 0.18;
+        }
+        p.x = Math.max(p.r, Math.min(W - p.r, p.x));
+        p.y = Math.max(p.r, Math.min(H - p.r, p.y));
 
-          if (ball.x - ball.r < 0 || ball.x + ball.r > w) ball.dx *= -1;
-          if (ball.y - ball.r < 0) ball.dy *= -1;
+        if (Math.hypot(p.x - star.x, p.y - star.y) < p.r + 30) {
+          score++;
+          playTone(620 + score * 20, 0.08, 'triangle');
+          cb.obj(`Stars: ${score} / ${target}`);
+          if (score >= target) { stopped = true; cb.win(); return; }
+          star = { x: 160 + Math.random() * (W - 320), y: 160 + Math.random() * (H - 320) };
+        }
 
-          if (ball.dy > 0 && ball.y + ball.r >= 312 && ball.y - ball.r <= 324 && ball.x >= paddleX && ball.x <= paddleX + paddleW) {
-            const offset = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
-            ball.dx = offset * speed * 1.25;
-            ball.dy = -Math.abs(ball.dy);
-            particles.spawn(ball.x, 312, '#22d3ee', 6, 2);
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        for (const o of orbs) {
+          o.x += o.vx; o.y += o.vy;
+          if (o.x < o.r || o.x > W - o.r) o.vx *= -1;
+          if (o.y < o.r || o.y > H - o.r) o.vy *= -1;
+          if (Math.hypot(p.x - o.x, p.y - o.y) < p.r + o.r - 4) {
+            stopped = true; cb.lose('Hit by an orbit laser sphere!'); return;
           }
+          hdCtx.fillStyle = '#fb7185';
+          hdCtx.shadowColor = '#fb7185';
+          hdCtx.shadowBlur = 18;
+          hdCtx.beginPath(); hdCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2); hdCtx.fill();
+        }
 
-          for (const b of bricks) {
-            if (b.hp <= 0) continue;
-            if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
-              b.hp--;
-              ball.dy *= -1;
-              score += 15;
-              particles.spawn(b.x + b.w / 2, b.y + b.h / 2, b.col[0], 14, 3);
-              hudScore.textContent = `Score: ${score}`;
+        hdCtx.fillStyle = '#fbbf24';
+        hdCtx.shadowColor = '#fbbf24';
+        hdCtx.shadowBlur = 24;
+        hdCtx.beginPath(); hdCtx.arc(star.x, star.y, 26, 0, Math.PI * 2); hdCtx.fill();
+
+        hdCtx.fillStyle = '#7dd3fc';
+        hdCtx.shadowColor = '#38bdf8';
+        hdCtx.beginPath(); hdCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hdCtx.fill();
+        hdCtx.shadowBlur = 0;
+
+        drawHUDText(hdCtx, `⭐ ${score}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 5: CRYSTAL CATCHER
+    function initCrystalCatcher(level, cb) {
+      let animId, stopped = false;
+      const tray = { x: W / 2 - 120, y: H - 90, w: 240, h: 32 };
+      const target = 8 + level * 3;
+      let caught = 0, lives = 3, frame = 0;
+      const items = [];
+      cb.obj(`Crystals: 0 / ${target} | Lives: 3`);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        if (keys['ArrowLeft'] || keys['KeyA']) tray.x -= 20;
+        if (keys['ArrowRight'] || keys['KeyD']) tray.x += 20;
+        if (pointer.active) tray.x += (pointer.x - tray.w / 2 - tray.x) * 0.25;
+        tray.x = Math.max(20, Math.min(W - tray.w - 20, tray.x));
+
+        if (frame % Math.max(16, 36 - level * 2) === 0) {
+          const isMine = Math.random() < Math.min(0.18 + level * 0.03, 0.42);
+          items.push({ x: 80 + Math.random() * (W - 160), y: -40, vy: 7 + level * 0.9 + Math.random() * 3, mine: isMine });
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.y += it.vy;
+          if (it.y + 26 >= tray.y && it.y - 26 <= tray.y + tray.h && it.x >= tray.x - 15 && it.x <= tray.x + tray.w + 15) {
+            items.splice(i, 1);
+            if (it.mine) {
+              lives--;
+              playTone(170, 0.18, 'sawtooth');
+              cb.obj(`Crystals: ${caught} / ${target} | Lives: ${lives}`);
+              if (lives <= 0) { stopped = true; cb.lose('Too many shock mines caught!'); return; }
+            } else {
+              caught++;
+              playTone(660 + caught * 12, 0.06, 'triangle');
+              cb.obj(`Crystals: ${caught} / ${target} | Lives: ${lives}`);
+              if (caught >= target) { stopped = true; cb.win(); return; }
+            }
+            continue;
+          }
+          if (it.y > H + 50) { items.splice(i, 1); continue; }
+
+          hdCtx.shadowBlur = 18;
+          if (it.mine) {
+            hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
+            hdCtx.beginPath(); hdCtx.arc(it.x, it.y, 26, 0, Math.PI * 2); hdCtx.fill();
+          } else {
+            hdCtx.fillStyle = '#7dd3fc'; hdCtx.shadowColor = '#38bdf8';
+            hdCtx.beginPath();
+            hdCtx.moveTo(it.x, it.y - 30);
+            hdCtx.lineTo(it.x + 24, it.y);
+            hdCtx.lineTo(it.x, it.y + 30);
+            hdCtx.lineTo(it.x - 24, it.y);
+            hdCtx.closePath();
+            hdCtx.fill();
+          }
+          hdCtx.shadowBlur = 0;
+        }
+
+        hdCtx.fillStyle = '#38bdf8';
+        hdCtx.shadowColor = '#7dd3fc';
+        hdCtx.shadowBlur = 20;
+        drawRoundedRect(hdCtx, tray.x, tray.y, tray.w, tray.h, 14);
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
+
+        drawHUDText(hdCtx, `❤️ ${lives}   💎 ${caught}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 6: PULSE MEMORY MATRIX
+    function initMemoryMatrix(level, cb) {
+      let animId, stopped = false;
+      const pads = [
+        { x: 480, y: 220, w: 420, h: 280, color: '#38bdf8', freq: 392, lit: false },
+        { x: 1020, y: 220, w: 420, h: 280, color: '#34d399', freq: 523.25, lit: false },
+        { x: 480, y: 560, w: 420, h: 280, color: '#fbbf24', freq: 659.25, lit: false },
+        { x: 1020, y: 560, w: 420, h: 280, color: '#a78bfa', freq: 783.99, lit: false }
+      ];
+      const seqLen = Math.min(3 + level, 12);
+      const sequence = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
+      let userStep = 0;
+      let state = 'WATCH'; // WATCH | INPUT
+      let statusMsg = 'Watch the sky-pulse sequence...';
+      const timers = [];
+
+      cb.obj(`Sequence: 0 / ${seqLen}`);
+
+      function playSequence() {
+        state = 'WATCH';
+        statusMsg = 'Watch the holographic sequence...';
+        sequence.forEach((padIdx, i) => {
+          const t1 = setTimeout(() => {
+            if (stopped) return;
+            pads[padIdx].lit = true;
+            playTone(pads[padIdx].freq, 0.25, 'triangle', 0.16);
+          }, 550 + i * 620);
+          const t2 = setTimeout(() => {
+            if (stopped) return;
+            pads[padIdx].lit = false;
+            if (i === sequence.length - 1) {
+              state = 'INPUT';
+              statusMsg = 'Your turn! Repeat the sequence!';
+            }
+          }, 550 + i * 620 + 360);
+          timers.push(t1, t2);
+        });
+      }
+      playSequence();
+
+      function handleTap(e) {
+        if (stopped || state !== 'INPUT') return;
+        const rect = hdCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * W;
+        const cy = ((e.clientY - rect.top) / rect.height) * H;
+        pads.forEach((p, idx) => {
+          if (cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h) {
+            p.lit = true;
+            playTone(p.freq, 0.18, 'triangle', 0.16);
+            setTimeout(() => { p.lit = false; }, 220);
+            if (idx === sequence[userStep]) {
+              userStep++;
+              cb.obj(`Sequence: ${userStep} / ${seqLen}`);
+              if (userStep >= seqLen) {
+                stopped = true;
+                setTimeout(() => cb.win(), 240);
+              }
+            } else {
+              stopped = true;
+              cb.lose('Wrong holographic pad pressed!');
+            }
+          }
+        });
+      }
+      hdCanvas.addEventListener('pointerdown', handleTap);
+
+      function loop(now) {
+        if (stopped) return;
+        drawSkyStageBG(hdCtx, now * 0.001);
+        drawHUDText(hdCtx, statusMsg, 480, 140, state === 'WATCH' ? '#fbbf24' : '#6ee7b7', 42);
+        pads.forEach((p, idx) => {
+          hdCtx.fillStyle = p.lit ? p.color : 'rgba(186, 230, 253, 0.12)';
+          hdCtx.strokeStyle = p.color;
+          hdCtx.lineWidth = p.lit ? 8 : 4;
+          hdCtx.shadowColor = p.color;
+          hdCtx.shadowBlur = p.lit ? 38 : 10;
+          drawRoundedRect(hdCtx, p.x, p.y, p.w, p.h, 28);
+          hdCtx.fill();
+          hdCtx.stroke();
+          hdCtx.shadowBlur = 0;
+          drawHUDText(hdCtx, `${idx + 1}`, p.x + p.w / 2 - 14, p.y + p.h / 2 + 16, '#ffffff', 46);
+        });
+        drawHUDText(hdCtx, `🟦 ${userStep}/${seqLen}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        timers.forEach(clearTimeout);
+        hdCanvas.removeEventListener('pointerdown', handleTap);
+      };
+    }
+
+    // GAME 7: SKY RUNNER DASH
+    function initSkyRunner(level, cb) {
+      let animId, stopped = false;
+      const groundY = H - 180;
+      const runner = { x: 280, y: groundY - 80, w: 68, h: 80, vy: 0, jumps: 0 };
+      const targetDist = 2600 + level * 900;
+      let dist = 0, nextSpawn = 700;
+      const speed = 13 + level * 1.1;
+      const obs = [];
+      cb.obj(`Distance: 0 / ${Math.floor(targetDist / 100)}m`);
+
+      function doJump() {
+        if (stopped) return;
+        if (runner.jumps < 2) {
+          runner.vy = -21;
+          runner.jumps++;
+          playTone(540 + runner.jumps * 140, 0.08, 'triangle');
+        }
+      }
+      function onKey(e) { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') doJump(); }
+      window.addEventListener('keydown', onKey);
+      hdCanvas.addEventListener('pointerdown', doJump);
+
+      let spaceLatch = false;
+      function loop(now) {
+        if (stopped) return;
+        if ((keys['Space'] || keys['ArrowUp']) && !spaceLatch) { doJump(); spaceLatch = true; }
+        if (!keys['Space'] && !keys['ArrowUp']) spaceLatch = false;
+
+        dist += speed;
+        runner.vy += 0.95;
+        runner.y += runner.vy;
+        if (runner.y >= groundY - runner.h) {
+          runner.y = groundY - runner.h;
+          runner.vy = 0;
+          runner.jumps = 0;
+        }
+
+        if (dist >= nextSpawn && dist < targetDist - 500) {
+          const tall = Math.random() > 0.5;
+          obs.push({ x: W + 80, w: 58, h: tall ? 130 : 80 });
+          nextSpawn = dist + 420 + Math.random() * Math.max(200, 480 - level * 25);
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        // Ground skyline track
+        hdCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        hdCtx.fillRect(0, groundY, W, H - groundY);
+        hdCtx.strokeStyle = '#7dd3fc';
+        hdCtx.lineWidth = 5;
+        hdCtx.beginPath(); hdCtx.moveTo(0, groundY); hdCtx.lineTo(W, groundY); hdCtx.stroke();
+
+        for (let i = obs.length - 1; i >= 0; i--) {
+          const o = obs[i];
+          o.x -= speed;
+          const oy = groundY - o.h;
+          hdCtx.fillStyle = '#fb7185';
+          hdCtx.shadowColor = '#fb7185';
+          hdCtx.shadowBlur = 16;
+          drawRoundedRect(hdCtx, o.x, oy, o.w, o.h, 10);
+          hdCtx.fill();
+          hdCtx.shadowBlur = 0;
+
+          if (runner.x + runner.w - 10 > o.x && runner.x + 10 < o.x + o.w && runner.y + runner.h - 6 > oy) {
+            stopped = true; cb.lose('Runner tripped on a laser pylon!'); return;
+          }
+          if (o.x + o.w < -40) obs.splice(i, 1);
+        }
+
+        // Portal near end
+        const portalX = W - (dist - (targetDist - W + 320));
+        if (portalX < W + 100) {
+          hdCtx.fillStyle = '#34d399';
+          hdCtx.shadowColor = '#34d399';
+          hdCtx.shadowBlur = 30;
+          hdCtx.beginPath(); hdCtx.ellipse(portalX, groundY - 120, 42, 110, 0, 0, Math.PI * 2); hdCtx.fill();
+          hdCtx.shadowBlur = 0;
+        }
+
+        hdCtx.fillStyle = '#7dd3fc';
+        hdCtx.shadowColor = '#38bdf8';
+        hdCtx.shadowBlur = 20;
+        drawRoundedRect(hdCtx, runner.x, runner.y, runner.w, runner.h, 16);
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
+
+        cb.obj(`Distance: ${Math.min(Math.floor(dist / 100), Math.floor(targetDist / 100))} / ${Math.floor(targetDist / 100)}m`);
+        drawHUDText(hdCtx, `⚡ ${Math.floor(dist / 100)}m / ${Math.floor(targetDist / 100)}m`);
+
+        if (dist >= targetDist) { stopped = true; cb.win(); return; }
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        window.removeEventListener('keydown', onKey);
+        hdCanvas.removeEventListener('pointerdown', doJump);
+      };
+    }
+
+    // GAME 8: ASTRO ASTEROID BLAST
+    function initAstroBlast(level, cb) {
+      let animId, stopped = false;
+      const ship = { x: W / 2, y: H / 2, ang: 0, hp: 3 };
+      const target = 10 + level * 4;
+      let broken = 0, frame = 0;
+      const bullets = [], rocks = [];
+      cb.obj(`Meteors: 0 / ${target} | HP: 3`);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        if (keys['ArrowLeft'] || keys['KeyA']) ship.x -= 10;
+        if (keys['ArrowRight'] || keys['KeyD']) ship.x += 10;
+        if (keys['ArrowUp'] || keys['KeyW']) ship.y -= 10;
+        if (keys['ArrowDown'] || keys['KeyS']) ship.y += 10;
+        ship.x = Math.max(80, Math.min(W - 80, ship.x));
+        ship.y = Math.max(80, Math.min(H - 80, ship.y));
+        ship.ang = Math.atan2(pointer.y - ship.y, pointer.x - ship.x);
+
+        if ((pointer.down || keys['Space']) && frame % 8 === 0) {
+          bullets.push({ x: ship.x, y: ship.y, vx: Math.cos(ship.ang) * 26, vy: Math.sin(ship.ang) * 26 });
+          playTone(700, 0.04, 'square', 0.05);
+        }
+
+        if (frame % Math.max(22, 50 - level * 3) === 0) {
+          const edge = Math.floor(Math.random() * 4);
+          let rx = 0, ry = 0;
+          if (edge === 0) { rx = Math.random() * W; ry = -50; }
+          else if (edge === 1) { rx = Math.random() * W; ry = H + 50; }
+          else if (edge === 2) { rx = -50; ry = Math.random() * H; }
+          else { rx = W + 50; ry = Math.random() * H; }
+          const a = Math.atan2(ship.y - ry, ship.x - rx);
+          const spd = 3.8 + level * 0.5;
+          rocks.push({ x: rx, y: ry, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 34 + Math.random() * 18 });
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        hdCtx.fillStyle = '#fbbf24';
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          const b = bullets[i];
+          b.x += b.vx; b.y += b.vy;
+          hdCtx.beginPath(); hdCtx.arc(b.x, b.y, 9, 0, Math.PI * 2); hdCtx.fill();
+          if (b.x < -30 || b.x > W + 30 || b.y < -30 || b.y > H + 30) bullets.splice(i, 1);
+        }
+
+        for (let i = rocks.length - 1; i >= 0; i--) {
+          const r = rocks[i];
+          r.x += r.vx; r.y += r.vy;
+          let hit = false;
+          for (let j = bullets.length - 1; j >= 0; j--) {
+            if (Math.hypot(bullets[j].x - r.x, bullets[j].y - r.y) < r.r + 10) {
+              bullets.splice(j, 1);
+              rocks.splice(i, 1);
+              hit = true;
+              broken++;
+              playTone(360 + broken * 10, 0.07, 'triangle');
+              cb.obj(`Meteors: ${broken} / ${target} | HP: ${ship.hp}`);
+              if (broken >= target) { stopped = true; cb.win(); return; }
               break;
             }
           }
+          if (hit) continue;
 
-          const remaining = bricks.filter(b => b.hp > 0).length;
-          if (remaining === 0) return showResult(true, score, `All bricks shattered with ${lives} lives left!`);
-
-          if (ball.y > h + 10) {
-            lives--;
-            hudExtra.textContent = `Lives: ${'❤️'.repeat(Math.max(0, lives))}`;
-            if (lives <= 0) return showResult(false, score, `Out of lives! ${remaining} bricks remained.`);
-            ball = { x: paddleX + paddleW / 2, y: 260, dx: speed, dy: -speed, r: 7.5 };
-            trail = [];
+          if (Math.hypot(r.x - ship.x, r.y - ship.y) < r.r + 32) {
+            rocks.splice(i, 1);
+            ship.hp--;
+            playTone(150, 0.2, 'sawtooth');
+            cb.obj(`Meteors: ${broken} / ${target} | HP: ${ship.hp}`);
+            if (ship.hp <= 0) { stopped = true; cb.lose('Asteroid impact shattered your shields!'); return; }
+            continue;
           }
 
-          // Background
-          const bg = ctx.createLinearGradient(0, 0, 0, h);
-          bg.addColorStop(0, '#070d1f');
-          bg.addColorStop(1, '#040712');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, w, h);
+          hdCtx.fillStyle = '#94a3b8';
+          hdCtx.strokeStyle = '#7dd3fc';
+          hdCtx.lineWidth = 4;
+          hdCtx.beginPath(); hdCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2); hdCtx.fill(); hdCtx.stroke();
+        }
 
-          // 3D Bricks
-          bricks.forEach(b => {
-            if (b.hp <= 0) return;
-            const g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
-            g.addColorStop(0, b.col[0]);
-            g.addColorStop(1, b.col[1]);
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.roundRect(b.x, b.y, b.w, b.h, 4);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(255,255,255,0.28)';
-            ctx.fillRect(b.x + 2, b.y + 1, b.w - 4, 3);
-            if (b.hp === 2) {
-              ctx.strokeStyle = '#fde047';
-              ctx.lineWidth = 1.5;
-              ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
+        hdCtx.save();
+        hdCtx.translate(ship.x, ship.y);
+        hdCtx.rotate(ship.ang);
+        hdCtx.fillStyle = '#38bdf8';
+        hdCtx.shadowColor = '#7dd3fc';
+        hdCtx.shadowBlur = 20;
+        hdCtx.beginPath();
+        hdCtx.moveTo(46, 0);
+        hdCtx.lineTo(-30, -28);
+        hdCtx.lineTo(-16, 0);
+        hdCtx.lineTo(-30, 28);
+        hdCtx.closePath();
+        hdCtx.fill();
+        hdCtx.restore();
+        hdCtx.shadowBlur = 0;
+
+        drawHUDText(hdCtx, `❤️ ${ship.hp}   ☄️ ${broken}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 9: BUBBLE SKY POP
+    function initBubblePop(level, cb) {
+      let animId, stopped = false;
+      const target = 10 + level * 4;
+      let popped = 0, timeLeft = Math.max(18, 28 - Math.floor(level / 2));
+      let lastSec = performance.now(), frame = 0;
+      const bubbles = [];
+      cb.obj(`Bubbles: 0 / ${target} | Time: ${timeLeft}s`);
+
+      function onTap(e) {
+        if (stopped) return;
+        const rect = hdCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * W;
+        const cy = ((e.clientY - rect.top) / rect.height) * H;
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          if (Math.hypot(cx - b.x, cy - b.y) <= b.r + 16) {
+            bubbles.splice(i, 1);
+            if (b.mine) {
+              timeLeft = Math.max(0, timeLeft - 3);
+              playTone(160, 0.16, 'sawtooth');
+            } else {
+              popped += b.gold ? 2 : 1;
+              playTone(620 + popped * 15, 0.07, 'triangle');
+              if (popped >= target) { stopped = true; cb.win(); return; }
             }
+            cb.obj(`Bubbles: ${popped} / ${target} | Time: ${timeLeft}s`);
+            break;
+          }
+        }
+      }
+      hdCanvas.addEventListener('pointerdown', onTap);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        if (now - lastSec >= 1000) {
+          lastSec = now;
+          timeLeft--;
+          cb.obj(`Bubbles: ${popped} / ${target} | Time: ${timeLeft}s`);
+          if (timeLeft <= 0) { stopped = true; cb.lose('Time ran out before reaching the bubble target!'); return; }
+        }
+
+        if (frame % Math.max(14, 28 - level) === 0) {
+          const r = 42 + Math.random() * 28;
+          const isMine = Math.random() < 0.18;
+          const isGold = !isMine && Math.random() < 0.2;
+          bubbles.push({
+            x: 100 + Math.random() * (W - 200),
+            y: H + r,
+            vy: -(4 + level * 0.45 + Math.random() * 3),
+            r,
+            mine: isMine,
+            gold: isGold
           });
-
-          // Glowing Energy Paddle
-          ctx.save();
-          ctx.shadowColor = '#22d3ee';
-          ctx.shadowBlur = 14;
-          const pg = ctx.createLinearGradient(paddleX, 312, paddleX, 323);
-          pg.addColorStop(0, '#67e8f9');
-          pg.addColorStop(1, '#0284c7');
-          ctx.fillStyle = pg;
-          ctx.beginPath();
-          ctx.roundRect(paddleX, 312, paddleW, 11, 6);
-          ctx.fill();
-          ctx.restore();
-
-          // Ball Trail + Glossy Sphere
-          trail.forEach((pt, idx) => {
-            ctx.fillStyle = `rgba(56, 189, 248, ${(idx + 1) / trail.length * 0.35})`;
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, ball.r * ((idx + 1) / trail.length), 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          ctx.save();
-          ctx.shadowColor = '#fff';
-          ctx.shadowBlur = 12;
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-
-          particles.updateAndDraw(ctx);
-          animId = requestAnimationFrame(frame);
-        }
-        animId = requestAnimationFrame(frame);
-        registerCleanup(() => cancelAnimationFrame(animId));
-      },
-
-      /* 6. NUMBER VAULT */
-      numberGuess(level) {
-        const maxRange = [20, 50, 100, 150, 250][level - 1];
-        const maxTries = [5, 6, 7, 7, 8][level - 1];
-        const secret = Math.floor(Math.random() * maxRange) + 1;
-        let triesLeft = maxTries, lowBound = 1, highBound = maxRange;
-
-        hudGoal.textContent = `Range: 1 to ${maxRange}`;
-        hudScore.textContent = `Tries left: ${triesLeft}`;
-        hudExtra.textContent = `Crack the vault code`;
-
-        const box = document.createElement('div');
-        box.style.cssText = 'width:100%; max-width:370px; text-align:center;';
-        box.innerHTML = `
-          <div style="background:rgba(24,35,71,0.8); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px;">
-            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">LIVE RANGE SCANNER</div>
-            <div id="ngRangeText" style="font-size:1.35rem; font-weight:800; color:var(--accent-2);">${lowBound} ━━ ? ━━ ${highBound}</div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <input id="ngInput" class="input-box" type="number" min="1" max="${maxRange}" placeholder="Enter code..." />
-            <button id="ngBtn">Unlock</button>
-          </div>
-          <p id="ngHint" style="margin-top:14px; font-size:1.05rem; font-weight:700; min-height:28px;"></p>
-        `;
-        stageBody.appendChild(box);
-
-        const input = box.querySelector('#ngInput');
-        const hint = box.querySelector('#ngHint');
-        const rangeText = box.querySelector('#ngRangeText');
-
-        function submitGuess() {
-          const val = Number(input.value);
-          if (!val || val < 1 || val > maxRange) {
-            hint.style.color = 'var(--warn)';
-            hint.textContent = `Enter a number from 1 to ${maxRange}`;
-            return;
-          }
-          triesLeft--;
-          hudScore.textContent = `Tries left: ${triesLeft}`;
-          if (val === secret) return showResult(true, 50 + triesLeft * 20, `Vault cracked! Secret code was ${secret}.`);
-          if (triesLeft <= 0) return showResult(false, 10, `Vault locked! Secret code was ${secret}.`);
-
-          if (val < secret) {
-            lowBound = Math.max(lowBound, val + 1);
-            hint.style.color = '#38bdf8';
-            hint.textContent = `📈 Too LOW! Aim higher.`;
-          } else {
-            highBound = Math.min(highBound, val - 1);
-            hint.style.color = '#fb923c';
-            hint.textContent = `📉 Too HIGH! Aim lower.`;
-          }
-          rangeText.textContent = `${lowBound} ━━ ? ━━ ${highBound}`;
-          input.value = '';
-          input.focus();
-        }
-        box.querySelector('#ngBtn').onclick = submitGuess;
-        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitGuess(); });
-        input.focus();
-      },
-
-      /* 7. SKY FIGHTER HD (Detailed HD Fighter Jet Airplane + Enemy Squadron + Parallax Sky) */
-      spaceShooter(level) {
-        const { canvas, ctx, w, h } = createHDCanvas(380, 380);
-        stageBody.appendChild(canvas);
-        const particles = createParticles();
-
-        const targetKills = 8 + level * 4;
-        let kills = 0, hp = 3, shipX = w / 2, tick = 0;
-        let bullets = [], enemies = [];
-
-        // Parallax starfield
-        const stars = Array.from({ length: 55 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          spd: 0.6 + Math.random() * 2.2,
-          sz: 0.8 + Math.random() * 1.8
-        }));
-
-        hudGoal.textContent = `Goal: Shoot down ${targetKills} jets`;
-        hudScore.textContent = `Kills: 0/${targetKills}`;
-        hudExtra.textContent = `Armor: ❤️❤️❤️`;
-
-        let move = 0;
-        const onKeyDown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'a') move = -1; if (e.key === 'ArrowRight' || e.key === 'd') move = 1; };
-        const onKeyUp = () => move = 0;
-        const onPointer = (e) => {
-          const rect = canvas.getBoundingClientRect();
-          shipX = Math.max(24, Math.min(w - 24, (e.clientX - rect.left) * (w / rect.width)));
-        };
-        window.addEventListener('keydown', onKeyDown);
-        window.addEventListener('keyup', onKeyUp);
-        canvas.addEventListener('pointermove', onPointer);
-        canvas.addEventListener('pointerdown', onPointer);
-        registerCleanup(() => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); });
-
-        function drawPlayerAirplane(x, y, t) {
-          ctx.save();
-          ctx.translate(x, y);
-
-          // Twin flickering jet afterburner flames
-          const flameLen = 11 + Math.sin(t * 0.7) * 4;
-          [-6, 6].forEach(ox => {
-            const fg = ctx.createLinearGradient(ox, 16, ox, 16 + flameLen);
-            fg.addColorStop(0, '#ffffff');
-            fg.addColorStop(0.35, '#38bdf8');
-            fg.addColorStop(1, 'rgba(59, 130, 246, 0)');
-            ctx.fillStyle = fg;
-            ctx.beginPath();
-            ctx.moveTo(ox - 3, 15);
-            ctx.lineTo(ox + 3, 15);
-            ctx.lineTo(ox, 16 + flameLen);
-            ctx.closePath();
-            ctx.fill();
-          });
-
-          // Swept main wings
-          const wingGrad = ctx.createLinearGradient(-22, 0, 22, 16);
-          wingGrad.addColorStop(0, '#0284c7');
-          wingGrad.addColorStop(0.5, '#38bdf8');
-          wingGrad.addColorStop(1, '#0284c7');
-          ctx.fillStyle = wingGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, -14);
-          ctx.lineTo(23, 10);
-          ctx.lineTo(18, 15);
-          ctx.lineTo(7, 10);
-          ctx.lineTo(11, 18);
-          ctx.lineTo(-11, 18);
-          ctx.lineTo(-7, 10);
-          ctx.lineTo(-18, 15);
-          ctx.lineTo(-23, 10);
-          ctx.closePath();
-          ctx.fill();
-
-          // Central fuselage
-          const bodyGrad = ctx.createLinearGradient(-6, -22, 6, 18);
-          bodyGrad.addColorStop(0, '#e0f2fe');
-          bodyGrad.addColorStop(0.5, '#38bdf8');
-          bodyGrad.addColorStop(1, '#0369a1');
-          ctx.fillStyle = bodyGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, -24);
-          ctx.lineTo(6.5, 4);
-          ctx.lineTo(5, 16);
-          ctx.lineTo(-5, 16);
-          ctx.lineTo(-6.5, 4);
-          ctx.closePath();
-          ctx.fill();
-
-          // Glass cockpit canopy
-          const glass = ctx.createLinearGradient(0, -12, 0, 2);
-          glass.addColorStop(0, '#fef08a');
-          glass.addColorStop(1, '#f59e0b');
-          ctx.fillStyle = glass;
-          ctx.beginPath();
-          ctx.ellipse(0, -5, 3, 7, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Wingtip missiles
-          ctx.fillStyle = '#f43f5e';
-          ctx.fillRect(-20, 4, 2.5, 8);
-          ctx.fillRect(17.5, 4, 2.5, 8);
-
-          ctx.restore();
         }
 
-        function drawEnemyPlane(x, y) {
-          ctx.save();
-          ctx.translate(x, y);
+        drawSkyStageBG(hdCtx, now * 0.001);
 
-          // Enemy exhaust glow
-          ctx.fillStyle = 'rgba(251, 146, 60, 0.75)';
-          ctx.beginPath();
-          ctx.arc(0, -14, 4, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Enemy swept wings
-          const eg = ctx.createLinearGradient(-16, -10, 16, 12);
-          eg.addColorStop(0, '#991b1b');
-          eg.addColorStop(0.5, '#ef4444');
-          eg.addColorStop(1, '#7f1d1d');
-          ctx.fillStyle = eg;
-          ctx.beginPath();
-          ctx.moveTo(0, 15);
-          ctx.lineTo(17, -4);
-          ctx.lineTo(13, -11);
-          ctx.lineTo(4, -7);
-          ctx.lineTo(0, -14);
-          ctx.lineTo(-4, -7);
-          ctx.lineTo(-13, -11);
-          ctx.lineTo(-17, -4);
-          ctx.closePath();
-          ctx.fill();
-
-          // Enemy cockpit
-          ctx.fillStyle = '#fde047';
-          ctx.beginPath();
-          ctx.ellipse(0, 2, 3, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.restore();
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          b.y += b.vy;
+          if (b.y < -b.r - 20) { bubbles.splice(i, 1); continue; }
+          const col = b.mine ? '#fb7185' : (b.gold ? '#fbbf24' : '#38bdf8');
+          hdCtx.fillStyle = b.mine ? 'rgba(251, 113, 133, 0.5)' : (b.gold ? 'rgba(251, 191, 36, 0.45)' : 'rgba(56, 189, 248, 0.35)');
+          hdCtx.strokeStyle = col;
+          hdCtx.lineWidth = 4;
+          hdCtx.shadowColor = col;
+          hdCtx.shadowBlur = 18;
+          hdCtx.beginPath(); hdCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); hdCtx.fill(); hdCtx.stroke();
+          hdCtx.shadowBlur = 0;
+          if (b.mine) drawHUDText(hdCtx, '✕', b.x - 14, b.y + 12, '#fff', 32);
+          else if (b.gold) drawHUDText(hdCtx, '+2', b.x - 20, b.y + 12, '#fff', 30);
         }
 
-        let animId;
-        function frame() {
-          tick++;
-          shipX = Math.max(24, Math.min(w - 24, shipX + move * 5.8));
+        drawHUDText(hdCtx, `⏱️ ${timeLeft}s   🫧 ${popped}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        hdCanvas.removeEventListener('pointerdown', onTap);
+      };
+    }
 
-          // Dual wing laser fire
-          if (tick % 13 === 0) {
-            bullets.push({ x: shipX - 10, y: 325 }, { x: shipX + 10, y: 325 });
-          }
-
-          const spawnRate = Math.max(22, 52 - level * 6);
-          if (tick % spawnRate === 0) {
-            enemies.push({ x: 24 + Math.random() * (w - 48), y: -18, vy: 1.4 + level * 0.35 });
-          }
-
-          bullets.forEach(b => b.y -= 8);
-          bullets = bullets.filter(b => b.y > -12);
-
-          for (let i = enemies.length - 1; i >= 0; i--) {
-            const en = enemies[i];
-            en.y += en.vy;
-
-            let hit = false;
-            for (let j = bullets.length - 1; j >= 0; j--) {
-              const b = bullets[j];
-              if (Math.hypot(b.x - en.x, b.y - en.y) < 16) {
-                bullets.splice(j, 1);
-                hit = true;
-                break;
-              }
-            }
-            if (hit) {
-              particles.spawn(en.x, en.y, '#fb923c', 18, 3.8);
-              particles.spawn(en.x, en.y, '#fde047', 10, 2.2);
-              enemies.splice(i, 1);
-              kills++;
-              hudScore.textContent = `Kills: ${kills}/${targetKills}`;
-              if (kills >= targetKills) return showResult(true, kills * 12, `Airspace secured! Shot down ${kills} enemy jets.`);
-              continue;
-            }
-
-            if
+    /* ============================================================
+       7. INITIALIZE APP
+    ============================================================ */
+    updateWalletUI();
+    renderGamesGrid();
+  </script>
+</body>
+</html>
