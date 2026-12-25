@@ -27,7 +27,51 @@
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
-    body {
+    body
+    <!-- APK Download Floating Button -->
+<a href="downloads/my-games.apk" download="MultiGames.apk" class="apk-float-btn" title="Download Android App">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.39-.59-2.92-.91-4.47-.91s-3.08.32-4.47.91L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+  </svg>
+  <span>Download APK</span>
+</a>
+
+<style>
+  .apk-float-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px; /* اگر بائیں طرف رکھنا ہو تو right کی جگہ left کر دیں */
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .apk-float-btn:hover {
+    background-color: #15803d;
+    transform: translateY(-3px);
+  }
+
+  /* موبائل اسکرین پر بٹن تھوڑا چھوٹا رکھنے کے لیے */
+  @media (max-width: 600px) {
+    .apk-float-btn {
+      bottom: 15px;
+      right: 15px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+</style>{
       min-height: 100vh;
       color: var(--text-main);
       background: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
