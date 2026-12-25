@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkyBlur HD — 10 Multi-Level Neon Games & Wallet Hub</title>
+  <!-- Pro Inline SVG Favicon (No 404 Error on GitHub Pages) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23041b33'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-28H34z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
       --sky-deep: #041b33;
@@ -27,51 +29,7 @@
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
-    body
-    <!-- APK Download Floating Button -->
-<a href="downloads/my-games.apk" download="MultiGames.apk" class="apk-float-btn" title="Download Android App">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.39-.59-2.92-.91-4.47-.91s-3.08.32-4.47.91L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
-  </svg>
-  <span>Download APK</span>
-</a>
-
-<style>
-  .apk-float-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px; /* اگر بائیں طرف رکھنا ہو تو right کی جگہ left کر دیں */
-    z-index: 9999;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #16a34a;
-    color: #ffffff;
-    padding: 12px 18px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    font-weight: bold;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-
-  .apk-float-btn:hover {
-    background-color: #15803d;
-    transform: translateY(-3px);
-  }
-
-  /* موبائل اسکرین پر بٹن تھوڑا چھوٹا رکھنے کے لیے */
-  @media (max-width: 600px) {
-    .apk-float-btn {
-      bottom: 15px;
-      right: 15px;
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-  }
-</style>{
+    body {
       min-height: 100vh;
       color: var(--text-main);
       background: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
@@ -143,14 +101,15 @@
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border: 1px solid rgba(186, 230, 253, 0.45);
       display: grid;
       place-items: center;
-      font-size: 22px;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -232,7 +191,7 @@
 
     main {
       max-width: 1400px;
-      margin: 24px auto 60px;
+      margin: 24px auto 90px;
       padding: 0 18px;
     }
 
@@ -358,8 +317,8 @@
 
     .card-preview {
       position: relative;
-      height: 155px;
-      background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.35), rgba(3, 21, 40, 0.92));
+      height: 165px;
+      background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.35), rgba(3, 21, 40, 0.94));
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -368,14 +327,33 @@
 
     .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+    .pro-game-logo {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: rgba(4, 27, 51, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(2, 18, 38, 0.65), 0 0 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.25s ease;
+    }
+    .game-card:hover .pro-game-logo {
+      transform: scale(1.08) translateY(-2px);
+    }
+
     .card-badge-lvl {
       position: absolute;
       top: 12px; left: 12px;
+      z-index: 3;
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
-      background: rgba(3, 21, 40, 0.72);
+      background: rgba(3, 21, 40, 0.75);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(125, 211, 252, 0.45);
       color: #7dd3fc;
@@ -384,11 +362,12 @@
     .card-badge-earn {
       position: absolute;
       top: 12px; right: 12px;
+      z-index: 3;
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
-      background: rgba(6, 78, 59, 0.75);
+      background: rgba(6, 78, 59, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(52, 211, 153, 0.55);
       color: #6ee7b7;
@@ -587,26 +566,74 @@
       font-size: 0.83rem;
     }
 
+    /* Floating APK Download Corner Button */
+    .apk-float-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(2, 18, 38, 0.55), 0 0 18px rgba(22, 163, 74, 0.45);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .apk-float-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(2, 18, 38, 0.7), 0 0 24px rgba(56, 189, 248, 0.65);
+    }
+    .apk-float-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.9;
+      line-height: 1;
+    }
+
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 84px;
+      right: 20px;
       z-index: 200;
       padding: 13px 20px;
       border-radius: 14px;
-      background: rgba(6, 78, 59, 0.92);
+      background: rgba(6, 78, 59, 0.94);
       border: 1px solid #34d399;
       color: #ecfdf5;
       font-weight: 700;
       backdrop-filter: blur(12px);
       transform: translateY(100px);
       opacity: 0;
+      pointer-events: none;
       transition: all 0.3s ease;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .apk-float-btn {
+        bottom: 14px;
+        right: 14px;
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+      .toast {
+        bottom: 72px;
+        right: 14px;
+        font-size: 13px;
+      }
     }
   </style>
 </head>
@@ -621,7 +648,19 @@
 
   <header class="glass">
     <div class="brand" onclick="exitToHub()">
-      <div class="brand-logo">⚡</div>
+      <div class="brand-logo" aria-label="SkyBlur HD Arcade Logo">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brandBolt" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="rgba(4,27,51,0.55)" stroke="#7dd3fc" stroke-width="2.5"/>
+          <path d="M36 13L19 35H31L27 51L45 28H33L36 13Z" fill="url(#brandBolt)"/>
+        </svg>
+      </div>
       <div>
         <h1>SkyBlur HD Arcade</h1>
         <span>10 Multi-Level Full HD Games</span>
@@ -790,11 +829,28 @@
     </div>
   </div>
 
+  <!-- APK Download Floating Corner Button -->
+  <a
+    href="./downloads/SkyBlur-HD-Arcade.apk"
+    download="SkyBlur-HD-Arcade.apk"
+    class="apk-float-btn"
+    title="Download SkyBlur HD Android App (APK)"
+    onclick="handleApkDownload()"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.39-.59-2.92-.91-4.47-.91s-3.08.32-4.47.91L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+    </svg>
+    <div>
+      <span>Download APK</span>
+      <small>Android App</small>
+    </div>
+  </a>
+
   <div class="toast" id="toast">+$0.08 Added to Wallet!</div>
 
   <script>
     /* ============================================================
-       1. STATE, STORAGE & AUDIO ENGINE
+       1. STATE, STORAGE, APK & AUDIO ENGINE
     ============================================================ */
     const STORAGE_KEY = 'skyblur_hd_arcade_v1';
     const REWARD_PER_LEVEL = 0.08;
@@ -862,7 +918,13 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function handleApkDownload() {
+      playTone(660, 0.09, 'triangle', 0.14);
+      setTimeout(() => playTone(880, 0.12, 'triangle', 0.12), 80);
+      showToast('📲 Downloading SkyBlur HD Arcade APK...');
     }
 
     /* ============================================================
@@ -907,7 +969,7 @@
     })();
 
     /* ============================================================
-       3. GAME METADATA (10 GAMES)
+       3. GAME METADATA & PROFESSIONAL CUSTOM SVG LOGOS
     ============================================================ */
     const GAMES = [
       { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing sky-blue crystal walls with plasma energy balls across multi-pattern levels.', hint: 'Move Mouse or Left/Right Arrow keys to bounce the plasma ball.' },
@@ -922,6 +984,83 @@
       { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic neon sky bubbles for target points before time hits zero. Avoid red mines!', hint: 'Click or Tap floating blue/gold bubbles quickly!' }
     ];
 
+    function getGameLogoSVG(id) {
+      switch (id) {
+        case 0: // Sky Neon Breaker
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="10" width="22" height="9" rx="3" fill="#38bdf8"/>
+            <rect x="34" y="10" width="22" height="9" rx="3" fill="#7dd3fc"/>
+            <rect x="8" y="23" width="14" height="9" rx="3" fill="#0ea5e9"/>
+            <rect x="26" y="23" width="30" height="9" rx="3" fill="#bae6fd"/>
+            <circle cx="32" cy="40" r="5" fill="#fbbf24"/>
+            <rect x="14" y="50" width="36" height="7" rx="3.5" fill="#e0f2fe"/>
+          </svg>`;
+        case 1: // Aero Strike X
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L40 26L56 38V44L39 39L37 51L44 56V59L32 56L20 59V56L27 51L25 39L8 44V38L24 26L32 7Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="32" cy="24" r="3.5" fill="#041b33"/>
+            <path d="M29 57L32 63L35 57" fill="#fbbf24"/>
+          </svg>`;
+        case 2: // Cyber Snake HD
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <path d="M14 48H36C44 48 48 44 48 37C48 30 43 27 35 27H24C18 27 14 23 14 17C14 12 19 9 27 9H42" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="44" cy="11" r="6" fill="#e0f2fe"/>
+            <circle cx="46" cy="10" r="1.8" fill="#041b33"/>
+            <circle cx="18" cy="48" r="5" fill="#fbbf24"/>
+          </svg>`;
+        case 3: // Sky Flappy Jet
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <rect x="44" y="6" width="10" height="18" rx="3" fill="#0ea5e9"/>
+            <rect x="44" y="40" width="10" height="18" rx="3" fill="#0ea5e9"/>
+            <path d="M12 32C12 24 20 20 30 22L40 32L30 42C20 44 12 40 12 32Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+            <path d="M8 29L14 32L8 35" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="29" cy="29" r="2.5" fill="#041b33"/>
+          </svg>`;
+        case 4: // Orbit Dodge
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="32" rx="24" ry="11" transform="rotate(-30 32 32)" stroke="#7dd3fc" stroke-width="2.5"/>
+            <ellipse cx="32" cy="32" rx="24" ry="11" transform="rotate(30 32 32)" stroke="#38bdf8" stroke-width="2.5"/>
+            <path d="M32 19L35.5 28.5L45 32L35.5 35.5L32 45L28.5 35.5L19 32L28.5 28.5L32 19Z" fill="#fbbf24"/>
+            <circle cx="51" cy="21" r="4" fill="#fb7185"/>
+            <circle cx="13" cy="43" r="4" fill="#fb7185"/>
+          </svg>`;
+        case 5: // Crystal Catcher
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L49 23L32 49L15 23L32 7Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+            <path d="M32 7L39 23L32 49L25 23L32 7Z" fill="#bae6fd" opacity="0.65"/>
+            <path d="M15 23H49" stroke="#e0f2fe" stroke-width="1.8"/>
+            <rect x="14" y="53" width="36" height="5" rx="2.5" fill="#34d399"/>
+          </svg>`;
+        case 6: // Pulse Memory Matrix
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="10" width="20" height="20" rx="5" fill="#38bdf8"/>
+            <rect x="34" y="10" width="20" height="20" rx="5" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2.5"/>
+            <rect x="10" y="34" width="20" height="20" rx="5" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="34" y="34" width="20" height="20" rx="5" fill="#a78bfa"/>
+          </svg>`;
+        case 7: // Sky Runner Dash
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <path d="M36 7L17 34H30L25 55L47 26H33L36 7Z" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 55H54" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`;
+        case 8: // Astro Asteroid Blast
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="20" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <path d="M32 7V15M32 49V57M7 32H15M49 32H57" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="32,19 43,27 39,41 24,42 20,28" fill="#94a3b8" stroke="#e0f2fe" stroke-width="2"/>
+            <circle cx="32" cy="32" r="3" fill="#fbbf24"/>
+          </svg>`;
+        case 9: // Bubble Sky Pop
+        default:
+          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+            <circle cx="26" cy="34" r="16" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="2.5"/>
+            <path d="M18 28C19 24 22 22 26 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="45" cy="21" r="10" fill="rgba(251,191,36,0.4)" stroke="#fbbf24" stroke-width="2.5"/>
+            <circle cx="46" cy="46" r="7" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2"/>
+          </svg>`;
+      }
+    }
+
     function renderGamesGrid() {
       const grid = document.getElementById('games-grid');
       grid.innerHTML = '';
@@ -932,7 +1071,7 @@
         card.innerHTML = `
           <div class="card-preview">
             <canvas class="preview-canvas" data-preview="${idx}" width="320" height="170"></canvas>
-            <div style="font-size: 3.1rem; z-index: 2; filter: drop-shadow(0 0 18px rgba(56,189,248,0.85));">${g.icon}</div>
+            <div class="pro-game-logo">${getGameLogoSVG(g.id)}</div>
             <span class="card-badge-lvl">LVL ${lvl}</span>
             <span class="card-badge-earn">+$0.08 / Lvl</span>
           </div>
@@ -1423,7 +1562,6 @@
           e.x += e.vx;
           if (e.x < 50 || e.x > W - 50) e.vx *= -1;
 
-          // Bullet hits
           let destroyed = false;
           for (let j = bullets.length - 1; j >= 0; j--) {
             const b = bullets[j];
@@ -1446,7 +1584,6 @@
           }
           if (destroyed) continue;
 
-          // Jet collision or breach
           if (Math.hypot(e.x - jet.x, e.y - jet.y) < e.r + 34 || e.y > H + 40) {
             enemies.splice(i, 1);
             jet.hp--;
@@ -1465,7 +1602,6 @@
           hdCtx.fill();
         }
 
-        // Draw Player Jet
         hdCtx.shadowColor = '#38bdf8';
         hdCtx.shadowBlur = 24;
         hdCtx.fillStyle = '#e0f2fe';
@@ -1497,8 +1633,8 @@
     function initCyberSnake(level, cb) {
       let animId, stopped = false;
       const cell = 60;
-      const cols = Math.floor(W / cell); // 32
-      const rows = Math.floor(H / cell); // 18
+      const cols = Math.floor(W / cell);
+      const rows = Math.floor(H / cell);
       let snake = [{ x: 10, y: 9 }, { x: 9, y: 9 }, { x: 8, y: 9 }];
       let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
       const target = 6 + level * 2;
@@ -1837,7 +1973,7 @@
       const seqLen = Math.min(3 + level, 12);
       const sequence = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
       let userStep = 0;
-      let state = 'WATCH'; // WATCH | INPUT
+      let state = 'WATCH';
       let statusMsg = 'Watch the sky-pulse sequence...';
       const timers = [];
 
@@ -1965,7 +2101,6 @@
 
         drawSkyStageBG(hdCtx, now * 0.001);
 
-        // Ground skyline track
         hdCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
         hdCtx.fillRect(0, groundY, W, H - groundY);
         hdCtx.strokeStyle = '#7dd3fc';
@@ -1989,7 +2124,6 @@
           if (o.x + o.w < -40) obs.splice(i, 1);
         }
 
-        // Portal near end
         const portalX = W - (dist - (targetDist - W + 320));
         if (portalX < W + 100) {
           hdCtx.fillStyle = '#34d399';
